@@ -432,26 +432,38 @@ function writeJD(){
       'Memastikan pematuhan kepada piawaian dan prosedur dalaman'];
     const req=['Ijazah/Diploma dalam bidang berkaitan',(kw.match(/\d+/)?(kw.match(/\d+/)[0]+'+ tahun'):'2+ tahun')+' pengalaman relevan',
       'Mahir dalam '+skills.slice(0,3).join(', '),'Kemahiran komunikasi &amp; penyelesaian masalah yang baik','Mampu bekerja di '+loc+' ('+type+')'];
-    out.innerHTML='<div class="ai-reveal"><div class="flex items-center justify-between mb-3"><span class="inline-flex items-center gap-2 text-xs font-bold text-perkeso bg-perkeso-light rounded-full px-3 py-1"><i class="fa-solid fa-wand-magic-sparkles"></i> Dijana AI</span><button onclick="toast(\'JD disalin ke papan keratan · Demo\')" class="text-xs font-semibold text-slate-500 hover:text-perkeso"><i class="fa-solid fa-copy mr-1"></i>Salin</button></div>'
-      +'<h3 class="font-bold text-lg text-slate-800">'+escapeHtml(title)+'</h3><p class="text-sm text-slate-500 mb-3">'+type+' · '+loc+'</p>'
-      +'<p class="text-[11px] font-bold uppercase tracking-wide text-slate-400 mb-1">Tentang Peranan</p><p class="text-sm text-slate-600 mb-3">Kami mencari '+escapeHtml(title)+' yang berdedikasi untuk menyertai pasukan kami di '+loc+'. Calon berjaya akan mahir dalam '+skills.slice(0,2).join(' &amp; ')+' serta menyumbang kepada kejayaan organisasi.</p>'
-      +'<p class="text-[11px] font-bold uppercase tracking-wide text-slate-400 mb-1">Tanggungjawab Utama</p><ul class="text-sm text-slate-600 space-y-1 mb-3">'+resp.map(r=>'<li class="flex gap-2"><i class="fa-solid fa-circle text-[5px] text-perkeso mt-2"></i><span>'+r+'</span></li>').join('')+'</ul>'
-      +'<p class="text-[11px] font-bold uppercase tracking-wide text-slate-400 mb-1">Keperluan</p><ul class="text-sm text-slate-600 space-y-1 mb-4">'+req.map(r=>'<li class="flex gap-2"><i class="fa-solid fa-check text-green-500 mt-0.5"></i><span>'+r+'</span></li>').join('')+'</ul>'
+    // The drafted narrative is put into an EDITABLE textarea so the employer can revise it
+    // in place before publishing; publishJob() sends whatever is in #jdDraft as the description.
+    const jdText='TENTANG PERANAN\n'+'Kami mencari '+title+' yang berdedikasi untuk menyertai pasukan kami di '+loc+'. Calon berjaya akan mahir dalam '+skills.slice(0,2).join(' & ')+' serta menyumbang kepada kejayaan organisasi.\n\n'+'TANGGUNGJAWAB UTAMA\n'+resp.map(function(r){return '- '+r;}).join('\n')+'\n\n'+'KEPERLUAN\n'+req.map(function(r){return '- '+r;}).join('\n');
+    const jdTextClean=jdText.replace(/&amp;/g,'&');
+    out.innerHTML='<div class="ai-reveal"><div class="flex items-center justify-between mb-2"><span class="inline-flex items-center gap-2 text-xs font-bold text-perkeso bg-perkeso-light rounded-full px-3 py-1"><i class="fa-solid fa-wand-magic-sparkles"></i> Dijana AI</span><button onclick="jdCopyDraft()" class="text-xs font-semibold text-slate-500 hover:text-perkeso"><i class="fa-solid fa-copy mr-1"></i>Salin</button></div>'
+      +'<h3 class="font-bold text-lg text-slate-800">'+escapeHtml(title)+'</h3><p class="text-sm text-slate-500 mb-2">'+type+' · '+loc+'</p>'
+      +'<p class="text-[11px] font-bold uppercase tracking-wide text-slate-400 mb-1"><i class="fa-solid fa-pen text-perkeso mr-1"></i>Deskripsi Jawatan <span class="text-perkeso normal-case font-semibold">(boleh disunting)</span></p>'
+      +'<textarea id="jdDraft" rows="13" class="w-full border border-slate-200 rounded-xl p-3 text-sm text-slate-700 leading-relaxed outline-none focus:border-perkeso resize-y mb-3">'+escapeHtml(jdTextClean)+'</textarea>'
       +'<div class="bg-slate-50 rounded-xl p-3 mb-3"><p class="text-[11px] font-bold uppercase tracking-wide text-slate-400 mb-1.5"><i class="fa-solid fa-sitemap text-perkeso mr-1"></i>Pemetaan MASCO (auto)</p><div class="flex flex-wrap gap-1.5">'+masco.map(m=>'<span class="bg-perkeso-light text-perkeso rounded-md px-2.5 py-1 text-xs font-medium"><span class="font-mono">'+m.code+'</span> · '+m.label+'</span>').join('')+'</div></div>'
       +'<div class="mb-3"><p class="text-[11px] font-bold uppercase tracking-wide text-slate-400 mb-1.5">Kemahiran Disyorkan AI</p><div class="flex flex-wrap gap-1.5">'+skills.map(s=>'<span class="bg-gold-light text-gold-dark rounded-md px-2.5 py-1 text-xs font-medium">'+s+'</span>').join('')+'</div></div>'
       +'<div class="bg-white border border-slate-200 rounded-xl p-3 mb-3"><p class="text-[11px] font-bold uppercase tracking-wide text-slate-400 mb-2"><i class="fa-solid fa-scale-balanced text-perkeso mr-1"></i>Penanda Aras Gaji AI</p><div class="grid grid-cols-3 gap-2 text-center mb-2">'+bench.levels.map(l=>'<div class="bg-slate-50 rounded-lg py-1.5"><p class="text-[10px] text-slate-400 font-semibold">'+l[0]+'</p><p class="text-xs font-bold text-slate-700">'+l[1]+'</p></div>').join('')+'</div><p class="text-xs '+(bench.below?'text-gold-dark':'text-green-700')+'"><i class="fa-solid '+(bench.below?'fa-triangle-exclamation':'fa-circle-check')+' mr-1"></i>'+bench.verdict+'</p></div>'
       +'<button onclick="publishJob()" class="w-full bg-perkeso hover:bg-perkeso-dark text-white font-bold rounded-lg py-2.5 transition"><i class="fa-solid fa-paper-plane mr-1.5"></i>Terbitkan Iklan</button></div>';
-    toast('AI menjana JD penuh + '+masco.length+' kod MASCO');
+    toast('AI menjana JD penuh + '+masco.length+' kod MASCO · sunting kemudian terbit');
   },1700);
 }
-/* 8.9c · publish the drafted vacancy to the matching engine (indexed immediately) */
+/* Copy the (possibly edited) drafted JD to the clipboard. */
+function jdCopyDraft(){
+  const t=document.getElementById('jdDraft');
+  if(t && navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t.value).then(function(){toast('JD disalin ke papan keratan');},function(){toast('Tidak dapat menyalin');});
+  } else { toast('JD disalin ke papan keratan · Demo'); }
+}
+/* 8.9c · publish the drafted (and possibly EDITED) vacancy to the matching engine (indexed immediately) */
 function publishJob(){
   const title=(document.getElementById('jdTitle').value||'').trim();
   const kw=(document.getElementById('jdKeywords').value||'');
+  const draft=document.getElementById('jdDraft');
+  const desc=(draft && draft.value.trim()) ? draft.value.trim() : kw;   // the employer's edited JD text
   const sal=(document.getElementById('jdSalary').value||'').split('-').map(function(x){return parseInt(x.replace(/[^\d]/g,''))||0;});
   import('../api/aiClient.js').then(function(api){
     return api.postJson('/api/ai/jobs', {
-      title: title, description: kw, company: 'Grab Malaysia Sdn Bhd',
+      title: title, description: desc, company: 'Grab Malaysia Sdn Bhd',
       skills: skillsFor(title, kw), salary_lo: sal[0]||0, salary_hi: sal[1]||sal[0]||0,
       masco: (mascoFor(title)[0]||{}).code || ''
     });
@@ -3215,7 +3227,7 @@ const __PERKESO_PUBLIC = {
   rbGenSummary, rbGoStep, rbNext, rbPrev, rbSet, rbRender,
   escapeHtml, setJobView, saveSearchAlert, markAllRead, toggleNotif, toggleA11y,
   toggleOfflineDemo, setTextSize, toggleContrast, toggleReduceMotion, setPwdMode,
-  openEmployerProfile, openEventDetail, guestSeeMatch, publishJob
+  openEmployerProfile, openEventDetail, guestSeeMatch, publishJob, jdCopyDraft
 };
 Object.assign(window, __PERKESO_PUBLIC);
 
