@@ -1,0 +1,27 @@
+<div id="a11yPanel" class="pop fixed top-16 right-2 sm:right-4 z-[58] w-[92vw] max-w-xs bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
+  <div class="flex items-center justify-between px-4 py-3 border-b border-slate-100 bg-perkeso text-white">
+    <h3 class="font-bold text-sm"><i class="fa-solid fa-universal-access mr-1.5"></i>Kebolehcapaian</h3>
+    <button onclick="toggleA11y()" class="w-7 h-7 rounded-lg hover:bg-white/15 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <div class="p-4 space-y-4 text-sm">
+    <div>
+      <p class="font-semibold text-slate-700 mb-1.5">Saiz teks</p>
+      <div class="grid grid-cols-3 gap-1.5">
+        <button onclick="setTextSize('')" class="a11y-size border border-slate-200 rounded-lg py-1.5 font-semibold hover:bg-perkeso-light" data-size="">A</button>
+        <button onclick="setTextSize('lg')" class="a11y-size border border-slate-200 rounded-lg py-1.5 font-semibold hover:bg-perkeso-light" data-size="lg">A+</button>
+        <button onclick="setTextSize('xl')" class="a11y-size border border-slate-200 rounded-lg py-1.5 font-semibold hover:bg-perkeso-light" data-size="xl">A++</button>
+      </div>
+    </div>
+    <label class="flex items-center justify-between cursor-pointer"><span class="text-slate-700">Kontras tinggi</span><input type="checkbox" onchange="toggleContrast(this.checked)" class="accent-perkeso w-4 h-4"></label>
+    <label class="flex items-center justify-between cursor-pointer"><span class="text-slate-700">Kurangkan animasi</span><input type="checkbox" onchange="toggleReduceMotion(this.checked)" class="accent-perkeso w-4 h-4"></label>
+    <div class="pt-3 border-t border-slate-100">
+      <p class="font-semibold text-slate-700 mb-1.5">Mod OKU</p>
+      <div class="space-y-1.5">
+        <button onclick="setPwdMode('lowvision')" class="w-full text-left border border-slate-200 rounded-lg px-3 py-2 hover:bg-perkeso-light"><i class="fa-solid fa-low-vision text-perkeso mr-2"></i>Penglihatan rendah (teks besar + kontras)</button>
+        <button onclick="setPwdMode('simple')" class="w-full text-left border border-slate-200 rounded-lg px-3 py-2 hover:bg-perkeso-light"><i class="fa-solid fa-list-check text-perkeso mr-2"></i>Mod ringkas (kognitif)</button>
+        <button onclick="setPwdMode('off')" class="w-full text-left border border-slate-200 rounded-lg px-3 py-2 hover:bg-slate-50 text-slate-500"><i class="fa-solid fa-rotate-left mr-2"></i>Set semula</button>
+      </div>
+    </div>
+    <p class="text-[11px] text-slate-400"><i class="fa-solid fa-microphone mr-1"></i>Input suara &amp; baca-kuat tersedia pada BotCounsellor &amp; medan teks.</p>
+  </div>
+</div>

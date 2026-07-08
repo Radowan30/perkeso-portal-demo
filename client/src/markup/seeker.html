@@ -1,0 +1,289 @@
+<section id="seeker" class="screen active min-h-[calc(100vh-4rem)] bg-slate-50">
+  <!-- Jobseeker role · mode switcher (Doc1/Doc2 A2 & B1: Student + EIS-claimant are modes within the single Jobseeker role) -->
+  <div class="bg-perkeso-light border-b border-perkeso/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex items-center gap-2 overflow-x-auto">
+      <span class="text-[11px] font-bold uppercase tracking-wide text-perkeso mr-1 shrink-0"><i class="fa-solid fa-user-tie mr-1"></i>Mod Pencari Kerja</span>
+      <button onclick="showScreen('seeker')" class="shrink-0 text-xs font-semibold rounded-full px-3 py-1 bg-perkeso text-white">Aktif</button>
+      <button onclick="showScreen('claimant')" class="shrink-0 text-xs font-semibold rounded-full px-3 py-1 bg-white text-perkeso border border-perkeso/30">Pemulihan SIP (Lindung Kerjaya)</button>
+      <button onclick="showScreen('student')" class="shrink-0 text-xs font-semibold rounded-full px-3 py-1 bg-white text-perkeso border border-perkeso/30">Pelajar</button>
+    </div>
+  </div>
+  <!-- Sub-nav -->
+  <div class="bg-white border-b border-slate-200 sticky top-16 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex items-center gap-2 overflow-x-auto py-3">
+      <span class="text-sm font-bold text-slate-700 mr-2 shrink-0"><i class="fa-solid fa-user-tie text-perkeso mr-1.5"></i>Pencari Kerja</span>
+      <button data-sub="match" onclick="showSubTab('seeker','match')" class="subtab subtab-active text-sm font-semibold rounded-full px-4 py-1.5 border border-slate-200 shrink-0">Padanan Kerja AI</button>
+      <button data-sub="applications" onclick="showSubTab('seeker','applications')" class="subtab text-sm font-semibold rounded-full px-4 py-1.5 border border-slate-200 shrink-0 text-slate-600">Permohonan</button>
+      <button data-sub="pathway" onclick="showSubTab('seeker','pathway')" class="subtab text-sm font-semibold rounded-full px-4 py-1.5 border border-slate-200 shrink-0 text-slate-600">Laluan &amp; Pasport Kemahiran</button>
+      <button data-sub="assessment" onclick="showSubTab('seeker','assessment')" class="subtab text-sm font-semibold rounded-full px-4 py-1.5 border border-slate-200 shrink-0 text-slate-600">Penilaian &amp; Kuiz</button>
+      <button data-sub="programmes" onclick="showSubTab('seeker','programmes')" class="subtab text-sm font-semibold rounded-full px-4 py-1.5 border border-slate-200 shrink-0 text-slate-600">Program Sokongan</button>
+      <button data-sub="cvparser" onclick="openCVParser()" class="subtab text-sm font-semibold rounded-full px-4 py-1.5 border border-slate-200 shrink-0 text-slate-600">Muat Naik Resume</button>
+      <button data-sub="resume" onclick="openResumeBuilder()" class="subtab text-sm font-semibold rounded-full px-4 py-1.5 border border-slate-200 shrink-0 text-slate-600">Bina Resume AI</button>
+      <button data-sub="dashboard" onclick="showSubTab('seeker','dashboard')" class="subtab text-sm font-semibold rounded-full px-4 py-1.5 border border-slate-200 shrink-0 text-slate-600">Papan Pemuka</button>
+    </div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6">
+
+    <!-- ===== PANEL: MATCH ===== -->
+    <div id="seeker-match" class="subpanel active">
+      <!-- Search bar (B1b): natural-language search + voice + typeahead, full filter sheet + sort -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3 mb-5">
+        <div class="relative flex flex-col sm:flex-row gap-2">
+          <div class="flex-1 flex items-center gap-2 px-3 border border-slate-200 rounded-xl">
+            <i class="fa-solid fa-magnifying-glass text-slate-400"></i>
+            <input id="searchInput" type="text" value="Data Analyst" placeholder="Cari dalam bahasa biasa — cth: 'kerja data dekat KL'…" autocomplete="off" class="w-full py-2.5 outline-none text-sm text-slate-700" oninput="searchSuggest('searchInput','seekerSuggest')" onblur="hideSuggest('seekerSuggest')" onkeydown="if(event.key==='Enter')runJobMatch()">
+            <button type="button" id="seekerMicBtn" onclick="voiceSearch('searchInput', this)" title="Input suara · Malaysian Whisper" class="w-8 h-8 rounded-full text-slate-400 hover:text-perkeso hover:bg-perkeso-light flex items-center justify-center shrink-0"><i class="fa-solid fa-microphone"></i></button>
+          </div>
+          <button onclick="runJobMatch()" class="bg-perkeso hover:bg-perkeso-dark text-white font-bold rounded-xl px-6 py-2.5 transition flex items-center justify-center gap-2 shrink-0">
+            <i class="fa-solid fa-wand-magic-sparkles text-gold"></i> Padankan
+          </button>
+          <div id="seekerSuggest" class="hidden absolute left-0 right-0 top-full mt-1 bg-white border border-slate-200 rounded-xl shadow-lg z-40 overflow-hidden py-1"></div>
+        </div>
+        <div class="mt-2.5 flex flex-wrap items-center gap-2">
+          <select id="filterLoc" class="border border-slate-200 rounded-lg px-2.5 py-2 text-sm text-slate-600 outline-none">
+            <option value="">Semua Lokasi</option><option>Kuala Lumpur</option><option>Selangor</option><option>Pulau Pinang</option>
+          </select>
+          <select id="filterSalary" class="border border-slate-200 rounded-lg px-2.5 py-2 text-sm text-slate-600 outline-none">
+            <option value="">Semua Gaji</option><option value="3000">RM 3,000+</option><option value="5000">RM 5,000+</option><option value="8000">RM 8,000+</option>
+          </select>
+          <select id="filterCat" class="border border-slate-200 rounded-lg px-2.5 py-2 text-sm text-slate-600 outline-none">
+            <option value="">Semua Kategori</option><option value="data">Data &amp; Analitik</option><option value="software">Perisian / IT</option><option value="finance">Kewangan</option><option value="nurse">Kesihatan</option><option value="marketing">Pemasaran</option>
+          </select>
+          <select id="filterMode" class="border border-slate-200 rounded-lg px-2.5 py-2 text-sm text-slate-600 outline-none">
+            <option value="">Semua Mod</option><option>Hibrid</option><option>Pejabat</option><option>Jarak Jauh</option>
+          </select>
+          <select id="filterFresh" class="border border-slate-200 rounded-lg px-2.5 py-2 text-sm text-slate-600 outline-none">
+            <option value="">Bila-bila masa</option><option value="1">24 jam terakhir</option><option value="7">7 hari terakhir</option><option value="30">30 hari terakhir</option>
+          </select>
+          <select id="filterMasco" class="border border-slate-200 rounded-lg px-2.5 py-2 text-sm text-slate-600 outline-none">
+            <option value="">Semua MASCO</option><option value="2511">2511 · Systems/Data Analyst</option><option value="2120">2120 · Data Scientist</option><option value="2512">2512 · Software Developer</option><option value="2411">2411 · Akauntan</option>
+          </select>
+          <label class="flex items-center gap-2 text-sm text-slate-600 px-2.5 py-2 rounded-lg border border-slate-200 cursor-pointer select-none">
+            <input id="filterNear" type="checkbox" class="accent-perkeso" onchange="var r=document.getElementById('filterRadius'); if(r) r.classList.toggle('hidden', !this.checked)"> <i class="fa-solid fa-location-crosshairs text-perkeso"></i> Berhampiran
+          </label>
+          <select id="filterRadius" class="hidden border border-slate-200 rounded-lg px-2.5 py-2 text-sm text-slate-600 outline-none">
+            <option value="5">dalam 5 km</option><option value="10" selected>dalam 10 km</option><option value="25">dalam 25 km</option><option value="50">dalam 50 km</option>
+          </select>
+          <span class="ml-auto flex items-center gap-1.5 text-xs text-slate-500">Susun:
+            <select id="sortBy" onchange="runJobMatch()" class="border border-slate-200 rounded-lg px-2 py-1.5 text-sm text-slate-600 outline-none">
+              <option value="match">Padanan terbaik</option><option value="new">Terbaru</option><option value="near">Terdekat</option><option value="salary">Gaji</option>
+            </select>
+          </span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- LEFT: Profile -->
+        <aside class="lg:col-span-3">
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 lg:sticky lg:top-32">
+            <div class="flex flex-col items-center text-center pb-5 border-b border-slate-100">
+              <div class="w-20 h-20 rounded-full bg-gradient-to-br from-perkeso to-perkeso-dark text-white flex items-center justify-center text-2xl font-bold shadow-md">AF</div>
+              <h3 class="mt-3 font-bold text-lg text-slate-800">Ahmad Faris</h3>
+              <p class="text-sm text-slate-500">Pencari Kerja · Jobseeker</p>
+            </div>
+            <dl class="mt-5 space-y-4 text-sm">
+              <div>
+                <dt class="text-slate-400 font-semibold uppercase text-[11px] tracking-wide mb-1.5">Kemahiran · Skills</dt>
+                <dd id="profileSkills" class="flex flex-wrap gap-1.5">
+                  <span class="bg-perkeso-light text-perkeso font-medium rounded-md px-2.5 py-1 text-xs">Python</span>
+                  <span class="bg-perkeso-light text-perkeso font-medium rounded-md px-2.5 py-1 text-xs">Data Analysis</span>
+                  <span class="bg-perkeso-light text-perkeso font-medium rounded-md px-2.5 py-1 text-xs">SQL</span>
+                </dd>
+              </div>
+              <div class="flex items-center gap-3"><i class="fa-solid fa-briefcase text-slate-400 w-4 text-center"></i><span class="text-slate-600"><span class="font-semibold text-slate-800">2 tahun</span> pengalaman</span></div>
+              <div class="flex items-center gap-3"><i class="fa-solid fa-location-dot text-slate-400 w-4 text-center"></i><span class="font-semibold text-slate-800">Kuala Lumpur</span></div>
+            </dl>
+            <div class="mt-5 pt-5 border-t border-slate-100">
+              <div class="flex items-center justify-between text-sm mb-1.5"><span class="text-slate-500 font-medium">Profil lengkap</span><span id="profilePct" class="font-bold text-perkeso">82%</span></div>
+              <div class="h-2 rounded-full bg-slate-100 overflow-hidden"><div id="profileBar" class="h-full bar-blue rounded-full" style="width:82%"></div></div>
+              <button onclick="openCVParser()" class="mt-4 w-full text-sm font-semibold text-perkeso border border-perkeso/30 hover:bg-perkeso-light rounded-lg py-2 transition"><i class="fa-solid fa-pen mr-1.5"></i> Kemas kini via Muat Naik Resume</button>
+            </div>
+          </div>
+        </aside>
+
+        <!-- CENTER: Results -->
+        <div class="lg:col-span-6">
+          <div class="flex items-center justify-between mb-3 flex-wrap gap-2">
+            <h3 class="font-bold text-lg text-slate-800">Keputusan Padanan AI <span class="text-slate-400 font-normal text-sm">· AI Match Results</span></h3>
+            <span id="resultCount" class="text-xs text-slate-400 font-medium">4 padanan teratas</span>
+          </div>
+          <!-- B2: AI-matches vs all toggle + saved-search alert -->
+          <div class="flex items-center justify-between gap-2 mb-3 flex-wrap">
+            <div class="inline-flex rounded-lg border border-slate-200 overflow-hidden text-xs font-semibold">
+              <button id="toggleAImatch" onclick="setJobView('ai')" class="px-3 py-1.5 bg-perkeso text-white">Padanan AI</button>
+              <button id="toggleAlljobs" onclick="setJobView('all')" class="px-3 py-1.5 text-slate-600">Semua Kerja</button>
+            </div>
+            <button onclick="saveSearchAlert()" class="text-xs font-semibold text-perkeso border border-perkeso/30 hover:bg-perkeso-light rounded-lg px-3 py-1.5 transition"><i class="fa-solid fa-bell mr-1"></i>Simpan carian &amp; alert</button>
+          </div>
+          <!-- AI status banner -->
+          <div id="matchStatus" class="hidden mb-4 bg-perkeso-light border border-perkeso/20 rounded-xl p-3.5 text-sm text-perkeso flex items-center gap-3">
+            <i class="fa-solid fa-circle-notch spin text-lg"></i>
+            <span>Enjin Padanan PERKESO sedang menganalisis profil &amp; 850,000 jawatan…</span>
+          </div>
+          <!-- B1a · guest conversion banner (shown only when not signed in) -->
+          <div id="guestMatchBanner" class="hidden mb-4 bg-gradient-to-r from-perkeso to-perkeso-dark text-white rounded-xl p-4 flex items-center justify-between gap-3 flex-wrap">
+            <div class="flex items-center gap-3"><i class="fa-solid fa-wand-magic-sparkles text-gold text-lg"></i><span class="text-sm">Layari kerja secara percuma. <span class="font-semibold">Log masuk dengan MyDigital ID</span> untuk skor padanan AI peribadi anda.</span></div>
+            <button onclick="guestSeeMatch()" class="bg-white text-perkeso font-bold rounded-lg px-4 py-2 text-sm shrink-0"><i class="fa-solid fa-id-card mr-1.5"></i>Log masuk untuk padanan</button>
+          </div>
+          <div id="jobResults" class="space-y-4"></div>
+        </div>
+
+        <!-- RIGHT: Skill Gap Radar -->
+        <aside class="lg:col-span-3">
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 lg:sticky lg:top-32">
+            <h3 class="font-bold text-slate-800 flex items-center gap-2"><i class="fa-solid fa-chart-area text-perkeso"></i> Radar Jurang Kemahiran</h3>
+            <p class="text-xs text-slate-500 mb-2">Skill Gap Radar</p>
+            <svg viewBox="0 0 340 300" class="w-full h-auto">
+              <polygon points="170,55 269.9,127.6 231.7,244.9 108.3,244.9 70.1,127.6" fill="none" stroke="#E2E8F0" stroke-width="1"/>
+              <polygon points="170,90 236.6,138.4 211.2,216.6 128.8,216.6 103.4,138.4" fill="none" stroke="#E2E8F0" stroke-width="1"/>
+              <polygon points="170,125 203.3,149.2 190.6,188.3 149.4,188.3 136.7,149.2" fill="none" stroke="#E2E8F0" stroke-width="1"/>
+              <line x1="170" y1="160" x2="170" y2="55" stroke="#E2E8F0"/><line x1="170" y1="160" x2="269.9" y2="127.6" stroke="#E2E8F0"/>
+              <line x1="170" y1="160" x2="231.7" y2="244.9" stroke="#E2E8F0"/><line x1="170" y1="160" x2="108.3" y2="244.9" stroke="#E2E8F0"/>
+              <line x1="170" y1="160" x2="70.1" y2="127.6" stroke="#E2E8F0"/>
+              <polygon points="170,60.25 259.9,130.8 219.4,227.9 123.7,223.7 85.1,132.4" fill="#F4A800" fill-opacity="0.18" stroke="#F4A800" stroke-width="2"/>
+              <polygon points="170,70.75 249.9,134 204,206.7 142.2,198.2 130.1,147" fill="#005BAA" fill-opacity="0.30" stroke="#005BAA" stroke-width="2.5"/>
+              <circle cx="170" cy="70.75" r="3.5" fill="#005BAA"/><circle cx="249.9" cy="134" r="3.5" fill="#005BAA"/>
+              <circle cx="204" cy="206.7" r="3.5" fill="#005BAA"/><circle cx="142.2" cy="198.2" r="3.5" fill="#005BAA"/><circle cx="130.1" cy="147" r="3.5" fill="#005BAA"/>
+              <text x="170" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">Python</text>
+              <text x="278" y="124" text-anchor="start" font-size="12" font-weight="700" fill="#334155">SQL</text>
+              <text x="235" y="263" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">Communication</text>
+              <text x="105" y="263" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">Project Mgmt</text>
+              <text x="62" y="124" text-anchor="end" font-size="12" font-weight="700" fill="#334155">Cloud</text>
+            </svg>
+            <div class="flex items-center justify-center gap-5 text-xs mt-2">
+              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-perkeso"></span> Semasa</span>
+              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-gold"></span> Sasaran</span>
+            </div>
+            <div class="mt-5 bg-gold-light border border-gold/30 rounded-xl p-3.5 text-[13px] text-slate-700">
+              <p class="font-semibold text-gold-dark flex items-center gap-1.5 mb-1"><i class="fa-solid fa-lightbulb"></i> Cadangan AI</p>
+              Tingkatkan <span class="font-semibold">Cloud</span> &amp; <span class="font-semibold">Project Management</span> untuk membuka 3 lagi padanan bergaji tinggi.
+            </div>
+            <button onclick="openChat()" class="mt-3 w-full text-sm font-semibold text-white bg-perkeso hover:bg-perkeso-dark rounded-lg py-2.5 transition flex items-center justify-center gap-2"><i class="fa-solid fa-robot"></i> Bina Pelan dengan BotCounsellor</button>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- ===== PANEL: CAREER PATHWAY ===== -->
+    <div id="seeker-pathway" class="subpanel">
+      <div class="max-w-4xl mx-auto">
+        <div class="mb-5 text-center">
+          <h2 class="text-2xl font-bold text-slate-800">Penjana Laluan Kerjaya AI</h2>
+          <p class="text-slate-500 text-sm">Beritahu kami matlamat anda — AI akan merangka laluan kerjaya, gaji, kemahiran &amp; latihan.</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 flex flex-col sm:flex-row gap-2 max-w-2xl mx-auto">
+          <div class="flex-1 flex items-center gap-2 px-3 border border-slate-200 rounded-xl">
+            <i class="fa-solid fa-bullseye text-slate-400"></i>
+            <input id="pathwayInput" type="text" value="Saya nak jadi Pengurus Akaun" placeholder="cth: Saya nak jadi Software Engineer" class="w-full py-2.5 outline-none text-sm text-slate-700" onkeydown="if(event.key==='Enter')recommendPathway()">
+          </div>
+          <button onclick="recommendPathway()" class="bg-perkeso hover:bg-perkeso-dark text-white font-bold rounded-xl px-6 py-2.5 transition flex items-center justify-center gap-2 shrink-0"><i class="fa-solid fa-route text-gold"></i> Jana Laluan</button>
+        </div>
+        <div class="flex flex-wrap justify-center gap-2 mt-3 text-xs">
+          <span class="text-slate-400">Cuba:</span>
+          <button onclick="pathChip('Software Engineer')" class="bg-white border border-slate-200 hover:border-perkeso rounded-full px-3 py-1 text-slate-600">Software Engineer</button>
+          <button onclick="pathChip('Data Scientist')" class="bg-white border border-slate-200 hover:border-perkeso rounded-full px-3 py-1 text-slate-600">Data Scientist</button>
+          <button onclick="pathChip('Jururawat')" class="bg-white border border-slate-200 hover:border-perkeso rounded-full px-3 py-1 text-slate-600">Jururawat</button>
+        </div>
+        <div id="pathwayOutput" class="mt-6"></div>
+      </div>
+    </div>
+
+    <!-- ===== PANEL: DASHBOARD ===== -->
+    <div id="seeker-dashboard" class="subpanel">
+      <div class="mb-5">
+        <h2 class="text-2xl font-bold text-slate-800">Papan Pemuka Saya</h2>
+        <p class="text-slate-500 text-sm">Penjejakan permohonan, wawasan pasaran &amp; analitik kerjaya</p>
+      </div>
+      <!-- AI tool shortcuts -->
+      <div class="flex flex-wrap gap-3 mb-6">
+        <button onclick="openCVParser()" class="bg-perkeso hover:bg-perkeso-dark text-white font-bold rounded-xl px-5 py-2.5 text-sm transition flex items-center gap-2"><i class="fa-solid fa-id-card text-gold"></i> Analisis CV Saya</button>
+        <button onclick="openResumeBuilder()" class="bg-white border border-perkeso/30 text-perkeso hover:bg-perkeso-light font-bold rounded-xl px-5 py-2.5 text-sm transition flex items-center gap-2"><i class="fa-solid fa-file-pen text-perkeso"></i> Bina Resume AI</button>
+      </div>
+      <!-- KPI cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5"><div class="text-3xl font-extrabold text-perkeso">12</div><div class="text-sm text-slate-500 mt-1">Permohonan</div></div>
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5"><div class="text-3xl font-extrabold text-gold-dark">3</div><div class="text-sm text-slate-500 mt-1">Temuduga</div></div>
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5"><div class="text-3xl font-extrabold text-green-600">87%</div><div class="text-sm text-slate-500 mt-1">Kebolehgajian</div></div>
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5"><div class="text-3xl font-extrabold text-slate-700">48</div><div class="text-sm text-slate-500 mt-1">Padanan Baharu</div></div>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- App tracker -->
+        <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+          <h3 class="font-bold text-slate-800 mb-4">Penjejakan Permohonan · Applicant Tracking</h3>
+          <div class="space-y-3" id="appTracker"></div>
+        </div>
+        <!-- Status doughnut -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+          <h3 class="font-bold text-slate-800 mb-2">Status Permohonan</h3>
+          <canvas id="seekerStatusChart" height="200"></canvas>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+          <h3 class="font-bold text-slate-800 mb-2">Permintaan Pekerjaan Mengikut Sektor</h3>
+          <canvas id="seekerDemandChart" height="170"></canvas>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+          <h3 class="font-bold text-slate-800 mb-2">Wawasan Gaji · Salary Insights (RM)</h3>
+          <canvas id="seekerSalaryChart" height="170"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== PANEL: AI CV PARSER (Feature 1) ===== -->
+    <div id="seeker-cvparser" class="subpanel">
+      <div class="max-w-6xl mx-auto">
+        <div class="mb-5 flex items-start justify-between flex-wrap gap-3">
+          <div>
+            <h2 class="text-2xl font-bold text-slate-800">Muat Naik Resume</h2>
+            <p class="text-slate-500 text-sm">Muat naik resume — AI mengekstrak kemahiran, pengalaman &amp; pendidikan untuk anda <span class="font-medium text-perkeso">semak &amp; sahkan</span> sebelum disimpan ke profil.</p>
+          </div>
+          <span class="ai-badge"><i class="fa-solid fa-gear"></i> Docling · pypdf · docx2txt</span>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- INPUT -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+            <div class="mb-3 flex items-start gap-2 bg-perkeso-light border border-perkeso/20 rounded-xl px-3 py-2 text-[12px] text-perkeso"><i class="fa-solid fa-shield-halved mt-0.5"></i><span><span class="font-semibold">Privasi terjamin:</span> Diproses di pelayan PERKESO di Malaysia · PDPA &amp; mandat data tempatan dipatuhi.</span></div>
+            <div id="cvpDrop" class="border-2 border-dashed border-slate-300 rounded-xl p-7 text-center hover:border-perkeso transition cursor-pointer">
+              <i class="fa-solid fa-file-arrow-up text-3xl text-perkeso mb-2"></i>
+              <p class="text-sm font-semibold text-slate-700">Seret resume ke sini atau klik untuk pilih</p>
+              <p class="text-xs text-slate-400 mt-0.5">PDF · Word (.docx) · audio suara — dibaca di pelayan PERKESO</p>
+              <input id="cvpFile" type="file" accept=".pdf,.docx,.wav,.mp3,.m4a" class="hidden">
+            </div>
+            <button type="button" id="cvpRecordBtn" onclick="cvpVoiceRecord(this)" title="Rakam resume suara · Malaysian Whisper" class="mt-3 w-full text-sm font-semibold text-perkeso border border-perkeso/30 hover:bg-perkeso-light rounded-lg py-2.5 transition flex items-center justify-center gap-2"><i class="fa-solid fa-microphone"></i> Rakam resume suara <span class="text-[11px] font-normal text-slate-400">· cakap resume anda</span></button>
+            <p class="text-center text-xs text-slate-400 my-3">— atau tampal teks resume —</p>
+            <textarea id="cvpText" rows="8" placeholder="Tampal kandungan resume anda di sini…" class="w-full border border-slate-200 rounded-xl p-3 text-sm outline-none focus:border-perkeso resize-none"></textarea>
+            <div id="cvpProgress" class="hidden mt-4"></div>
+            <div class="flex gap-2 mt-4">
+              <button onclick="cvpUseSample()" class="flex-1 text-sm font-semibold text-perkeso border border-perkeso/30 hover:bg-perkeso-light rounded-lg py-2.5 transition">Guna Sampel</button>
+              <button onclick="cvpRunParse()" class="flex-[2] bg-perkeso hover:bg-perkeso-dark text-white font-bold rounded-lg py-2.5 transition flex items-center justify-center gap-2"><i class="fa-solid fa-wand-magic-sparkles text-gold"></i> Analisis CV dengan AI</button>
+            </div>
+            <div class="mt-4 flex flex-wrap gap-1.5">
+              <span class="ai-badge-sm"><i class="fa-solid fa-gear"></i> faster-whisper</span>
+              <span class="ai-badge-sm"><i class="fa-solid fa-gear"></i> spaCy NER</span>
+              <span class="ai-badge-sm"><i class="fa-solid fa-gear"></i> SEA-LION v4</span>
+            </div>
+          </div>
+          <!-- OUTPUT -->
+          <div id="cvpOutput" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 flex items-center justify-center text-center min-h-[320px]">
+            <div class="text-slate-400"><i class="fa-regular fa-id-card text-4xl mb-3"></i><p class="text-sm">Profil berstruktur jana-AI akan dipaparkan di sini</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== PANEL: AI RESUME BUILDER (Feature 2) ===== -->
+    <div id="seeker-resume" class="subpanel">
+      <div id="rbRoot" class="max-w-6xl mx-auto"></div>
+    </div>
+
+    <!-- ===== PANEL: APPLICATIONS TRACKING (B2) ===== -->
+    <div id="seeker-applications" class="subpanel"></div>
+    <!-- ===== PANEL: ASSESSMENTS / QUIZ (B2) ===== -->
+    <div id="seeker-assessment" class="subpanel"></div>
+    <!-- ===== PANEL: PROGRAMMES ROUTING (B2) ===== -->
+    <div id="seeker-programmes" class="subpanel"></div>
+
+  </div>
+</section>

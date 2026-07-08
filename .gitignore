@@ -1,0 +1,34 @@
+# ── dependencies ────────────────────────────────
+node_modules/
+client/node_modules/
+server/node_modules/
+
+# ── Python ──────────────────────────────────────
+.venv/
+server-ai/.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# ── large / generated model artifacts ───────────
+# The converted Malaysian Whisper model (~770 MB) is regenerated locally (README setup 3d).
+server-ai/models/
+
+# ── build output ────────────────────────────────
+dist/
+client/dist/
+
+# ── logs ────────────────────────────────────────
+*.log
+npm-debug.log*
+
+# ── env / secrets (never commit real keys) ──────
+.env
+.env.*
+!.env.example
+
+# ── os / editor ─────────────────────────────────
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

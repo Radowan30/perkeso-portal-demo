@@ -1,0 +1,178 @@
+<section id="admin" class="screen active min-h-[calc(100vh-4rem)] bg-slate-50">
+  <!-- Sub-nav -->
+  <div class="bg-white border-b border-slate-200 sticky top-16 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex items-center gap-2 overflow-x-auto py-3">
+      <span class="text-sm font-bold text-slate-700 mr-2 shrink-0"><i class="fa-solid fa-gauge-high text-perkeso mr-1.5"></i>Staf PERKESO</span>
+      <button data-sub="overview" onclick="showSubTab('admin','overview')" class="subtab subtab-active text-sm font-semibold rounded-full px-4 py-1.5 border border-slate-200 shrink-0">Papan Pemuka</button>
+      <button data-sub="caseworker" onclick="showSubTab('admin','caseworker')" class="subtab text-sm font-semibold rounded-full px-4 py-1.5 border border-slate-200 shrink-0 text-slate-600">Caseworker (ESO)</button>
+      <button data-sub="events" onclick="showSubTab('admin','events')" class="subtab text-sm font-semibold rounded-full px-4 py-1.5 border border-slate-200 shrink-0 text-slate-600">Pengurusan Acara</button>
+      <button data-sub="users" onclick="showSubTab('admin','users')" class="subtab text-sm font-semibold rounded-full px-4 py-1.5 border border-slate-200 shrink-0 text-slate-600">Pengguna &amp; RBAC</button>
+      <button data-sub="taxonomy" onclick="showSubTab('admin','taxonomy')" class="subtab text-sm font-semibold rounded-full px-4 py-1.5 border border-slate-200 shrink-0 text-slate-600">Taksonomi</button>
+      <button data-sub="config" onclick="showSubTab('admin','config')" class="subtab text-sm font-semibold rounded-full px-4 py-1.5 border border-slate-200 shrink-0 text-slate-600">Konfigurasi</button>
+      <button data-sub="moderation" onclick="showSubTab('admin','moderation')" class="subtab text-sm font-semibold rounded-full px-4 py-1.5 border border-slate-200 shrink-0 text-slate-600">Moderasi Kandungan</button>
+      <button data-sub="migration" onclick="showSubTab('admin','migration')" class="subtab text-sm font-semibold rounded-full px-4 py-1.5 border border-slate-200 shrink-0 text-slate-600">Migrasi Data</button>
+      <button data-sub="health" onclick="showSubTab('admin','health')" class="subtab text-sm font-semibold rounded-full px-4 py-1.5 border border-slate-200 shrink-0 text-slate-600">Kesihatan Sistem</button>
+      <button data-sub="audit" onclick="showSubTab('admin','audit')" class="subtab text-sm font-semibold rounded-full px-4 py-1.5 border border-slate-200 shrink-0 text-slate-600">Jejak Audit</button>
+    </div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6">
+
+    <!-- ===== OVERVIEW ===== -->
+    <div id="admin-overview" class="subpanel active">
+      <div class="mb-5">
+        <h2 class="text-2xl font-bold text-slate-800">Papan Pemuka Kebangsaan</h2>
+        <p class="text-slate-500 text-sm">Pemantauan operasi masa nyata · Kecerdasan tenaga kerja kebangsaan</p>
+      </div>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+        <div class="bg-gradient-to-br from-perkeso to-perkeso-dark text-white rounded-2xl shadow-sm p-5"><div class="text-3xl font-extrabold">3.52J</div><div class="text-sm text-blue-100 mt-1">Pencari Kerja Aktif</div></div>
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5"><div class="text-3xl font-extrabold text-perkeso">10,284</div><div class="text-sm text-slate-500 mt-1">Majikan Berdaftar</div></div>
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5"><div class="text-3xl font-extrabold text-green-600">68%</div><div class="text-sm text-slate-500 mt-1">Kadar Penempatan</div></div>
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5"><div class="text-3xl font-extrabold text-gold-dark">9,210</div><div class="text-sm text-slate-500 mt-1">Penempatan Bulan Ini</div></div>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+          <h3 class="font-bold text-slate-800 mb-2">Trend Penempatan vs Sasaran (2026)</h3>
+          <canvas id="adminPlacementChart" height="150"></canvas>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+          <h3 class="font-bold text-slate-800 mb-2">Penggunaan Modul AI</h3>
+          <canvas id="adminModuleChart" height="200"></canvas>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+          <h3 class="font-bold text-slate-800 mb-2">Pencari Kerja Mengikut Negeri</h3>
+          <canvas id="adminStateChart" height="180"></canvas>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+          <h3 class="font-bold text-slate-800 mb-2">Pekerjaan Permintaan Tinggi (MASCO)</h3>
+          <canvas id="adminOccChart" height="180"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== AI CASEWORKER ===== -->
+    <div id="admin-caseworker" class="subpanel">
+      <div class="mb-5">
+        <h2 class="text-2xl font-bold text-slate-800">Pengurusan Kes AI · Caseworker</h2>
+        <p class="text-slate-500 text-sm">Tugasan kes pintar, skor risiko pengangguran &amp; cadangan intervensi AI <span class="text-perkeso font-medium">(setiap cadangan disahkan pegawai manusia)</span></p>
+      </div>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5"><div class="text-3xl font-extrabold text-perkeso">142</div><div class="text-sm text-slate-500 mt-1">Kes Aktif (SIP)</div></div>
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5"><div class="text-3xl font-extrabold text-red-500">23</div><div class="text-sm text-slate-500 mt-1">Risiko Tinggi</div></div>
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5"><div class="text-3xl font-extrabold text-green-600">89</div><div class="text-sm text-slate-500 mt-1">Ditempatkan</div></div>
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5"><div class="text-3xl font-extrabold text-gold-dark">RM 1,200</div><div class="text-sm text-slate-500 mt-1">Purata Elaun SIP</div></div>
+      </div>
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+          <h3 class="font-bold text-slate-800">Senarai Kes — Tugasan Round-Robin AI</h3>
+          <button onclick="toast('Tugasan automatik dijalankan · 12 kes baharu diagihkan')" class="text-sm font-semibold text-perkeso border border-perkeso/30 hover:bg-perkeso-light rounded-lg px-4 py-2 transition"><i class="fa-solid fa-shuffle mr-1.5"></i>Agih Auto</button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead class="bg-slate-50 text-slate-500 text-xs uppercase tracking-wide">
+              <tr><th class="text-left font-semibold px-6 py-3">Penuntut SIP</th><th class="text-left font-semibold px-4 py-3">Tempoh Menganggur</th><th class="text-left font-semibold px-4 py-3">Skor Risiko AI</th><th class="text-left font-semibold px-4 py-3">Cadangan AI</th><th class="px-4 py-3"></th></tr>
+            </thead>
+            <tbody id="caseTable" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== USERS & RBAC ===== -->
+    <div id="admin-users" class="subpanel">
+      <div class="mb-5 flex items-center justify-between flex-wrap gap-3">
+        <div><h2 class="text-2xl font-bold text-slate-800">Pentadbiran Pengguna &amp; RBAC</h2><p class="text-slate-500 text-sm">Pengurusan kitaran hayat pengguna · Kawalan akses berasaskan peranan</p></div>
+        <button onclick="toast('Borang tambah pengguna dibuka · Demo')" class="bg-perkeso hover:bg-perkeso-dark text-white font-bold rounded-lg px-4 py-2.5 text-sm transition"><i class="fa-solid fa-user-plus mr-1.5"></i>Tambah Pengguna</button>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+              <thead class="bg-slate-50 text-slate-500 text-xs uppercase tracking-wide">
+                <tr><th class="text-left font-semibold px-6 py-3">Pengguna</th><th class="text-left font-semibold px-4 py-3">Peranan</th><th class="text-left font-semibold px-4 py-3">Negeri/Pejabat</th><th class="text-left font-semibold px-4 py-3">Status</th><th class="px-4 py-3"></th></tr>
+              </thead>
+              <tbody id="userTable" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+        <!-- RBAC matrix -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+          <h3 class="font-bold text-slate-800 mb-3">Matriks Kebenaran · RBAC</h3>
+          <div class="space-y-3 text-sm">
+            <div><p class="font-semibold text-slate-700 mb-1.5">Pentadbir Sistem</p><div class="flex flex-wrap gap-1.5"><span class="bg-green-100 text-green-700 rounded px-2 py-0.5 text-xs">Semua Modul</span><span class="bg-green-100 text-green-700 rounded px-2 py-0.5 text-xs">RBAC</span><span class="bg-green-100 text-green-700 rounded px-2 py-0.5 text-xs">Audit</span></div></div>
+            <div><p class="font-semibold text-slate-700 mb-1.5">Pegawai Negeri</p><div class="flex flex-wrap gap-1.5"><span class="bg-perkeso-light text-perkeso rounded px-2 py-0.5 text-xs">Kes (Negeri)</span><span class="bg-perkeso-light text-perkeso rounded px-2 py-0.5 text-xs">Majikan</span><span class="bg-slate-100 text-slate-400 rounded px-2 py-0.5 text-xs line-through">RBAC</span></div></div>
+            <div><p class="font-semibold text-slate-700 mb-1.5">Caseworker</p><div class="flex flex-wrap gap-1.5"><span class="bg-perkeso-light text-perkeso rounded px-2 py-0.5 text-xs">Kes Ditugaskan</span><span class="bg-slate-100 text-slate-400 rounded px-2 py-0.5 text-xs line-through">Config</span></div></div>
+            <div class="pt-2 border-t border-slate-100 text-xs text-slate-500"><i class="fa-solid fa-shield-halved text-perkeso mr-1"></i>Pengasingan tugas (SoD) &amp; sekatan negeri/pejabat dikuatkuasakan.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== TAXONOMY ===== -->
+    <div id="admin-taxonomy" class="subpanel">
+      <div class="mb-5">
+        <h2 class="text-2xl font-bold text-slate-800">Pengurusan Taksonomi MASCO &amp; Kemahiran</h2>
+        <p class="text-slate-500 text-sm">Tadbir urus taksonomi berpusat — MASCO · NEC · klasifikasi industri · sinonim kata kunci</p>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+            <h3 class="font-bold text-slate-800">Pemetaan Pekerjaan (MASCO)</h3>
+            <button onclick="toast('Tambah kod MASCO · Demo')" class="text-xs font-semibold text-perkeso hover:underline"><i class="fa-solid fa-plus mr-1"></i>Tambah</button>
+          </div>
+          <table class="w-full text-sm">
+            <thead class="bg-slate-50 text-slate-500 text-xs uppercase"><tr><th class="text-left font-semibold px-6 py-2.5">Kod</th><th class="text-left font-semibold px-4 py-2.5">Pekerjaan</th><th class="text-left font-semibold px-4 py-2.5">Kemahiran</th></tr></thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr><td class="px-6 py-3 font-mono text-perkeso font-semibold">2411</td><td class="px-4 py-3">Akauntan</td><td class="px-4 py-3 text-slate-500">+12 kemahiran</td></tr>
+              <tr><td class="px-6 py-3 font-mono text-perkeso font-semibold">2512</td><td class="px-4 py-3">Software Developer</td><td class="px-4 py-3 text-slate-500">+18 kemahiran</td></tr>
+              <tr><td class="px-6 py-3 font-mono text-perkeso font-semibold">2221</td><td class="px-4 py-3">Jururawat Berdaftar</td><td class="px-4 py-3 text-slate-500">+9 kemahiran</td></tr>
+              <tr><td class="px-6 py-3 font-mono text-perkeso font-semibold">2431</td><td class="px-4 py-3">Profesional Pemasaran</td><td class="px-4 py-3 text-slate-500">+11 kemahiran</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+          <h3 class="font-bold text-slate-800 mb-3">Penguji Pemetaan Semantik AI</h3>
+          <p class="text-sm text-slate-500 mb-3">Masukkan tajuk jawatan — lihat AI memetakan ke kod MASCO rasmi.</p>
+          <div class="flex gap-2">
+            <input id="taxInput" type="text" value="Finance Executive" class="flex-1 border border-slate-200 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-perkeso" onkeydown="if(event.key==='Enter')testTaxonomy()">
+            <button onclick="testTaxonomy()" class="bg-perkeso hover:bg-perkeso-dark text-white font-bold rounded-xl px-5 py-2.5 text-sm transition">Petakan</button>
+          </div>
+          <div id="taxOutput" class="mt-4"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== AUDIT ===== -->
+    <div id="admin-audit" class="subpanel">
+      <div class="mb-5">
+        <h2 class="text-2xl font-bold text-slate-800">Jejak Audit &amp; Pemantauan Aktiviti</h2>
+        <p class="text-slate-500 text-sm">Log tidak boleh ubah · sedia SIEM · keterlihatan audit hujung-ke-hujung</p>
+      </div>
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead class="bg-slate-50 text-slate-500 text-xs uppercase tracking-wide">
+              <tr><th class="text-left font-semibold px-6 py-3">Masa</th><th class="text-left font-semibold px-4 py-3">Pengguna</th><th class="text-left font-semibold px-4 py-3">Tindakan</th><th class="text-left font-semibold px-4 py-3">Modul</th><th class="text-left font-semibold px-4 py-3">IP</th></tr>
+            </thead>
+            <tbody id="auditTable" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== EVENT MANAGEMENT (B9) ===== -->
+    <div id="admin-events" class="subpanel"></div>
+    <!-- ===== CONFIGURATION / TEMPLATES / WORKFLOWS (B7) ===== -->
+    <div id="admin-config" class="subpanel"></div>
+    <!-- ===== CONTENT MODERATION (B7) ===== -->
+    <div id="admin-moderation" class="subpanel"></div>
+    <!-- ===== DATA MIGRATION (B7) ===== -->
+    <div id="admin-migration" class="subpanel"></div>
+    <!-- ===== SYSTEM HEALTH (B7) ===== -->
+    <div id="admin-health" class="subpanel"></div>
+
+  </div>
+</section>
+

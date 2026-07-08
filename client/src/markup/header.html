@@ -1,0 +1,41 @@
+<header class="sticky top-0 z-40 bg-perkeso text-white shadow-lg">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="flex items-center justify-between h-16">
+      <!-- Logo -->
+      <button onclick="showScreen('home')" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-lg bg-white flex items-center justify-center shadow">
+          <span class="text-perkeso font-extrabold text-lg leading-none">PK</span>
+        </div>
+        <div class="text-left leading-tight">
+          <div class="font-bold text-[15px] tracking-tight">Portal Pekerjaan PERKESO</div>
+          <div class="text-[11px] text-blue-200 -mt-0.5">SOCSO Employment Portal</div>
+        </div>
+      </button>
+
+      <!-- Tabs -->
+      <nav class="hidden md:flex items-center gap-1 text-sm font-medium">
+        <button data-target="home" data-roles="jobseeker,employer,admin" onclick="showScreen('home')" class="nav-tab nav-active px-3 py-5 text-blue-100 hover:text-white transition">Laman Utama</button>
+        <button data-target="seeker" data-roles="jobseeker,admin" onclick="showScreen('seeker')" class="nav-tab px-3 py-5 text-blue-100 hover:text-white transition">Pencari Kerja</button>
+        <button data-target="employer" data-roles="employer,admin" onclick="showScreen('employer')" class="nav-tab px-3 py-5 text-blue-100 hover:text-white transition">Majikan</button>
+        <button data-target="admin" data-roles="admin" onclick="showScreen('admin')" class="nav-tab px-3 py-5 text-blue-100 hover:text-white transition">Staf PERKESO</button>
+      </nav>
+
+      <!-- Right -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button onclick="cycleLang()" id="langBtn" class="hidden sm:flex items-center gap-1.5 text-xs font-semibold bg-white/15 hover:bg-white/25 transition rounded-full px-3 py-1.5" title="Tukar bahasa · BM / EN / 中文 / தமிழ்">
+          <i class="fa-solid fa-language"></i> <span id="langLabel">BM</span>
+        </button>
+        <button onclick="toggleA11y()" id="a11yBtn" aria-label="Alat kebolehcapaian · Accessibility" title="Kebolehcapaian · Accessibility" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 transition flex items-center justify-center text-white"><i class="fa-solid fa-universal-access"></i></button>
+        <button onclick="toggleNotif()" id="notifBtn" aria-label="Pusat Notifikasi · Notifications" title="Notifikasi" class="relative w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 transition flex items-center justify-center text-white"><i class="fa-solid fa-bell"></i><span id="notifDot" class="absolute -top-0.5 -right-0.5 min-w-[16px] h-4 px-1 bg-gold text-perkeso-darker text-[10px] font-extrabold rounded-full flex items-center justify-center">3</span></button>
+        <div id="navUser" class="flex items-center gap-2"></div>
+      </div>
+    </div>
+  </div>
+  <!-- Mobile tabs (role switch — horizontally scrollable) -->
+  <div class="md:hidden flex bg-perkeso-dark text-[12px] font-medium overflow-x-auto">
+    <button data-target="home" data-roles="jobseeker,employer,admin" onclick="showScreen('home')" class="nav-tab nav-active flex-1 shrink-0 py-2.5 px-3 text-blue-100">Utama</button>
+    <button data-target="seeker" data-roles="jobseeker,admin" onclick="showScreen('seeker')" class="nav-tab flex-1 shrink-0 py-2.5 px-3 text-blue-100">Pencari</button>
+    <button data-target="employer" data-roles="employer,admin" onclick="showScreen('employer')" class="nav-tab flex-1 shrink-0 py-2.5 px-3 text-blue-100">Majikan</button>
+    <button data-target="admin" data-roles="admin" onclick="showScreen('admin')" class="nav-tab flex-1 shrink-0 py-2.5 px-3 text-blue-100">Staf</button>
+  </div>
+</header>

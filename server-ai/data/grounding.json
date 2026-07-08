@@ -1,0 +1,12 @@
+{
+  "jobs": [
+    {"title": "Data Analyst", "company": "Maybank Berhad", "loc": "Kuala Lumpur", "salary": "RM 4,500 – 6,500", "skills": ["Python", "SQL", "Data Visualization", "Excel"], "masco": "2511"},
+    {"title": "Junior Data Scientist", "company": "Grab Malaysia", "loc": "KL Sentral", "salary": "RM 5,000 – 7,500", "skills": ["Python", "Machine Learning", "SQL", "Statistics"], "masco": "2120"},
+    {"title": "Pegawai Kewangan", "company": "CIMB Group", "loc": "Petaling Jaya", "salary": "RM 4,000 – 6,000", "skills": ["Financial Reporting", "Excel", "Audit", "SQL"], "masco": "2411"}
+  ],
+  "salary": {
+    "Data Analyst (KL)": {"junior": "RM 4,000", "mid": "RM 6,500", "senior": "RM 9,000+"},
+    "Akauntan": {"junior": "RM 3,000", "mid": "RM 6,500", "senior": "RM 10,000+"}
+  },
+  "sip": "Sistem Insurans Pekerjaan (SIP/EIS): Elaun Mencari Pekerjaan sehingga 80% gaji, latihan semula percuma, sokongan pegawai kes (ESO). Layak jika mencarum dan kehilangan kerja bukan secara sukarela."
+}

@@ -1,0 +1,84 @@
+<section id="architecture" class="screen active min-h-[calc(100vh-4rem)] bg-gradient-to-b from-slate-50 to-slate-100">
+  <div class="max-w-5xl mx-auto px-6 py-12">
+    <button onclick="showScreen('home')" class="text-sm text-perkeso font-semibold hover:underline flex items-center gap-1.5 mb-4"><i class="fa-solid fa-arrow-left"></i> Kembali ke Laman Utama</button>
+    <div class="text-center mb-3">
+      <span class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-perkeso bg-perkeso-light rounded-full px-4 py-1.5"><i class="fa-solid fa-layer-group"></i> Gambaran Senibina · Architecture Overview</span>
+    </div>
+    <h2 class="text-2xl sm:text-3xl font-bold text-center text-slate-800">Reka Bentuk Berdaulat &amp; Telus</h2>
+    <p class="text-center text-slate-500 mb-3">Sovereign &amp; transparent by design · 100% sumber terbuka</p>
+    <p class="text-center text-sm text-slate-500 max-w-2xl mx-auto mb-10">Dua pakar bekerja bersama: <span class="font-semibold text-perkeso">enjin padanan</span> (matematik tulen — skor tepat &amp; boleh diaudit) dan <span class="font-semibold text-gold-dark">model bahasa</span> (menulis penjelasan dari bukti sahaja). Setiap permintaan mengalir melalui 5 lapisan.</p>
+
+    <div class="space-y-3 relative">
+      <!-- Layer 1 -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 flex items-center gap-5 hover:shadow-md transition">
+        <div class="w-14 h-14 rounded-xl bg-perkeso-light text-perkeso flex items-center justify-center text-2xl shrink-0"><i class="fa-solid fa-door-open"></i></div>
+        <div class="flex-1">
+          <span class="text-[11px] font-bold text-slate-400">LAPISAN 1 · ENTRY &amp; SAFETY</span>
+          <h3 class="font-bold text-slate-800">Pintu Masuk &amp; Get PII</h3>
+          <p class="text-sm text-slate-500">Log masuk · UI Web/Mobile · PII gate (default-deny) · Router pantas <span class="font-mono text-xs text-perkeso">Qwen3-8B</span></p>
+        </div>
+      </div>
+      <div class="flex justify-center"><i class="fa-solid fa-chevron-down text-slate-300"></i></div>
+      <!-- Layer 2 -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 flex items-center gap-5 hover:shadow-md transition">
+        <div class="w-14 h-14 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-2xl shrink-0"><i class="fa-solid fa-file-lines"></i></div>
+        <div class="flex-1">
+          <span class="text-[11px] font-bold text-slate-400">LAPISAN 2 · DOCUMENT UNDERSTANDING</span>
+          <h3 class="font-bold text-slate-800">Pembaca Dokumen</h3>
+          <p class="text-sm text-slate-500">PDF/Word <span class="font-mono text-xs text-perkeso">Docling · pypdf</span> · Resume video <span class="font-mono text-xs text-perkeso">Malaysian Whisper</span> · Ekstrak kemahiran <span class="font-mono text-xs text-perkeso">spaCy</span></p>
+        </div>
+      </div>
+      <div class="flex justify-center"><i class="fa-solid fa-chevron-down text-slate-300"></i></div>
+      <!-- Layer 3 -->
+      <div class="bg-white rounded-2xl border-2 border-perkeso/40 shadow-sm p-5 flex items-center gap-5 hover:shadow-md transition relative">
+        <span class="absolute top-3 right-4 text-[10px] font-bold text-perkeso bg-perkeso-light rounded-full px-2 py-0.5"><i class="fa-solid fa-scale-balanced mr-1"></i>DETERMINISTIC</span>
+        <div class="w-14 h-14 rounded-xl bg-gold-light text-gold-dark flex items-center justify-center text-2xl shrink-0"><i class="fa-solid fa-gears"></i></div>
+        <div class="flex-1">
+          <span class="text-[11px] font-bold text-slate-400">LAPISAN 3 · MATCHING ENGINE</span>
+          <h3 class="font-bold text-slate-800">Enjin Padanan (Boleh Diaudit)</h3>
+          <p class="text-sm text-slate-500">Vektor <span class="font-mono text-xs text-perkeso">BGE-M3</span> · carian hibrid + reranker · skor <span class="font-mono text-xs text-perkeso">LightGBM</span> · pemeta MASCO · GIS "near-me"</p>
+        </div>
+      </div>
+      <div class="flex justify-center"><i class="fa-solid fa-chevron-down text-slate-300"></i></div>
+      <!-- Layer 4 -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 flex items-center gap-5 hover:shadow-md transition">
+        <div class="w-14 h-14 rounded-xl bg-green-50 text-green-600 flex items-center justify-center text-2xl shrink-0"><i class="fa-solid fa-brain"></i></div>
+        <div class="flex-1">
+          <span class="text-[11px] font-bold text-slate-400">LAPISAN 4 · AI GENERATION (GROUNDED)</span>
+          <h3 class="font-bold text-slate-800">Penjana AI Berasaskan Bukti</h3>
+          <p class="text-sm text-slate-500">Model SEA <span class="font-mono text-xs text-perkeso">SEA-LION v4</span> · BM·EN·中文·தமிழ் · semakan petikan <span class="font-mono text-xs text-perkeso">RAGAS</span> menyekat dakwaan palsu</p>
+        </div>
+      </div>
+      <div class="flex justify-center"><i class="fa-solid fa-chevron-down text-slate-300"></i></div>
+      <!-- Layer 5 -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 flex items-center gap-5 hover:shadow-md transition">
+        <div class="w-14 h-14 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center text-2xl shrink-0"><i class="fa-solid fa-database"></i></div>
+        <div class="flex-1">
+          <span class="text-[11px] font-bold text-slate-400">LAPISAN 5 · DATA &amp; LEARNING</span>
+          <h3 class="font-bold text-slate-800">Data &amp; Gelung Pembelajaran</h3>
+          <p class="text-sm text-slate-500">Vektor <span class="font-mono text-xs text-perkeso">Qdrant</span> · rekod <span class="font-mono text-xs text-perkeso">PostgreSQL</span> · analitik <span class="font-mono text-xs text-perkeso">ClickHouse</span> · klik → latihan semula (disahkan manusia)</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sovereignty note -->
+    <div class="mt-8 bg-perkeso-light border border-perkeso/20 rounded-2xl p-5 flex items-start gap-4">
+      <i class="fa-solid fa-shield-halved text-perkeso text-2xl mt-0.5"></i>
+      <div>
+        <h4 class="font-bold text-slate-800">Kedaulatan Data mengikut Reka Bentuk</h4>
+        <p class="text-sm text-slate-600 mt-1">Semua data rakyat (no. IC, resume, profil) diproses di pelayan milik PERKESO di Malaysia (DC + Staging + DRC). Lane awan terhad (rantau Malaysia, 5,000–10,000 GPU-jam/bulan) hanya untuk latihan model &amp; limpahan bukan-peribadi. Memenuhi PDPA &amp; mandat data on-premise serentak.</p>
+      </div>
+    </div>
+
+    <!-- Badge -->
+    <div class="mt-8 text-center">
+      <div class="inline-flex flex-wrap items-center justify-center gap-x-6 gap-y-2 bg-perkeso-darker text-white rounded-2xl px-7 py-4 shadow-lg">
+        <span class="flex items-center gap-2 font-semibold text-sm"><i class="fa-solid fa-code-branch text-gold"></i> 100% Open Source</span>
+        <span class="hidden sm:inline opacity-30">·</span>
+        <span class="flex items-center gap-2 font-semibold text-sm"><i class="fa-solid fa-tag text-gold"></i> RM 0 Yuran Lesen</span>
+        <span class="hidden sm:inline opacity-30">·</span>
+        <span class="flex items-center gap-2 font-semibold text-sm"><i class="fa-solid fa-flag text-gold"></i> Data Kekal di Malaysia</span>
+      </div>
+    </div>
+  </div>
+</section>

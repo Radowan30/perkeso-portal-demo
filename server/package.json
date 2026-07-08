@@ -1,0 +1,15 @@
+{
+  "name": "perkeso-portal-server",
+  "version": "1.0.0",
+  "description": "Portal Pekerjaan PERKESO — Express REST API (jobs, users, and reserved AI-agent routes).",
+  "type": "commonjs",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node --watch app.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.0"
+  }
+}

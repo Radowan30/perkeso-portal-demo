@@ -1,0 +1,284 @@
+<section id="home" class="screen active min-h-[calc(100vh-4rem)]">
+  <!-- Hero -->
+  <div class="relative overflow-hidden bg-gradient-to-br from-perkeso via-perkeso-dark to-perkeso-darker text-white">
+    <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-white/5"></div>
+    <div class="absolute top-20 right-40 w-40 h-40 rounded-full bg-gold/10"></div>
+    <div class="absolute -bottom-32 -left-20 w-96 h-96 rounded-full bg-white/5"></div>
+
+    <div class="relative max-w-7xl mx-auto px-6 pt-14 pb-10 text-center">
+      <span class="inline-flex items-center gap-2 text-xs font-semibold tracking-wide uppercase bg-white/10 border border-white/20 rounded-full px-4 py-1.5 mb-6">
+        <i class="fa-solid fa-shield-halved text-gold"></i> Portal Pekerjaan Kebangsaan · National Employment Portal
+      </span>
+      <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight">Portal Pekerjaan PERKESO</h1>
+      <p class="mt-5 text-2xl sm:text-3xl font-bold text-gold">Padankan. Tingkatkan. Bekerja.</p>
+      <p class="mt-1 text-base sm:text-lg text-blue-100">Match. Upskill. Work.</p>
+
+      <!-- Quick search (B1a): natural-language search + voice + near-me pin + AI typeahead -->
+      <div class="mt-8 max-w-3xl mx-auto relative">
+        <div class="bg-white rounded-2xl shadow-2xl p-2.5 flex flex-col sm:flex-row gap-2">
+          <div class="flex-1 flex items-center gap-2 px-3">
+            <i class="fa-solid fa-magnifying-glass text-slate-400"></i>
+            <input id="homeSearch" type="text" placeholder="Cari kerja, kemahiran atau syarikat…" autocomplete="off" class="w-full py-3 text-slate-700 outline-none text-sm" oninput="searchSuggest('homeSearch','homeSuggest')" onblur="hideSuggest('homeSuggest')" onkeydown="if(event.key==='Enter')homeQuickSearch()">
+            <button type="button" id="homeMicBtn" onclick="voiceSearch('homeSearch', this)" title="Input suara · Malaysian Whisper" class="w-9 h-9 rounded-full text-slate-400 hover:text-perkeso hover:bg-perkeso-light flex items-center justify-center shrink-0"><i class="fa-solid fa-microphone"></i></button>
+            <button type="button" onclick="toast('Menggunakan lokasi anda · GIS near-me (demo)')" title="Berhampiran saya" class="w-9 h-9 rounded-full text-perkeso hover:bg-perkeso-light flex items-center justify-center shrink-0"><i class="fa-solid fa-location-crosshairs"></i></button>
+          </div>
+          <button onclick="homeQuickSearch()" class="bg-perkeso hover:bg-perkeso-dark text-white font-bold rounded-xl px-6 py-3 transition flex items-center justify-center gap-2 shrink-0">
+            <i class="fa-solid fa-bolt text-gold"></i> Cari Kerja
+          </button>
+        </div>
+        <div id="homeSuggest" class="hidden absolute left-0 right-0 top-full mt-1 bg-white border border-slate-200 rounded-xl shadow-lg z-40 overflow-hidden py-1 text-left"></div>
+      </div>
+      <!-- Smart filter chips: Location · Salary · Category · Remote/Hybrid -->
+      <div class="mt-3 max-w-3xl mx-auto flex flex-wrap justify-center gap-2">
+        <select id="homeLoc" class="bg-white/10 text-white text-xs font-semibold rounded-full px-3 py-1.5 outline-none border border-white/20 hover:bg-white/20 cursor-pointer">
+          <option value="">Lokasi</option><option>Kuala Lumpur</option><option>Selangor</option><option>Pulau Pinang</option><option>Johor</option>
+        </select>
+        <select id="homeSalary" class="bg-white/10 text-white text-xs font-semibold rounded-full px-3 py-1.5 outline-none border border-white/20 hover:bg-white/20 cursor-pointer">
+          <option value="">Gaji</option><option value="3000">RM 3,000+</option><option value="5000">RM 5,000+</option><option value="8000">RM 8,000+</option>
+        </select>
+        <select id="homeCat" class="bg-white/10 text-white text-xs font-semibold rounded-full px-3 py-1.5 outline-none border border-white/20 hover:bg-white/20 cursor-pointer">
+          <option value="">Kategori</option><option value="data">Data &amp; Analitik</option><option value="software">Perisian / IT</option><option value="finance">Kewangan</option><option value="nurse">Kesihatan</option><option value="marketing">Pemasaran</option>
+        </select>
+        <select id="homeMode" class="bg-white/10 text-white text-xs font-semibold rounded-full px-3 py-1.5 outline-none border border-white/20 hover:bg-white/20 cursor-pointer">
+          <option value="">Remote / Hibrid</option><option>Hibrid</option><option>Jarak Jauh</option><option>Pejabat</option>
+        </select>
+      </div>
+      <div class="mt-3 flex flex-wrap justify-center gap-2 text-xs">
+        <span class="text-blue-200">Popular:</span>
+        <button onclick="homeChip('Data Analyst')" class="bg-white/10 hover:bg-white/20 rounded-full px-3 py-1 transition">Data Analyst</button>
+        <button onclick="homeChip('Jururawat')" class="bg-white/10 hover:bg-white/20 rounded-full px-3 py-1 transition">Jururawat</button>
+        <button onclick="homeChip('Pengurus Akaun')" class="bg-white/10 hover:bg-white/20 rounded-full px-3 py-1 transition">Pengurus Akaun</button>
+        <button onclick="homeChip('Software Engineer')" class="bg-white/10 hover:bg-white/20 rounded-full px-3 py-1 transition">Software Engineer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats bar -->
+  <div class="bg-white border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-6 py-6 grid grid-cols-2 sm:grid-cols-4 gap-y-4 divide-slate-200 text-center">
+      <div><div class="text-2xl sm:text-3xl font-extrabold text-perkeso stat-num" data-to="3.5" data-dec="1" data-suffix=" Juta">0 Juta</div><div class="text-xs sm:text-sm text-slate-500 font-medium">Pengguna · Users</div></div>
+      <div><div class="text-2xl sm:text-3xl font-extrabold text-perkeso stat-num" data-to="10000" data-commas="1">0</div><div class="text-xs sm:text-sm text-slate-500 font-medium">Syarikat · Companies</div></div>
+      <div><div class="text-2xl sm:text-3xl font-extrabold text-perkeso stat-num" data-to="850000" data-commas="1">0</div><div class="text-xs sm:text-sm text-slate-500 font-medium">Jawatan Kosong</div></div>
+      <div><div class="text-2xl sm:text-3xl font-extrabold text-perkeso stat-num" data-to="92" data-suffix="%">0%</div><div class="text-xs sm:text-sm text-slate-500 font-medium">Ketepatan Padanan AI</div></div>
+    </div>
+  </div>
+
+  <!-- Journey cards -->
+  <div class="max-w-7xl mx-auto px-6 py-14">
+    <div class="text-center mb-10">
+      <h2 class="text-2xl sm:text-3xl font-bold text-slate-800">Pilih Perjalanan Anda</h2>
+      <p class="text-slate-500 mt-1">Choose your journey</p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-5">
+      <button onclick="showScreen('seeker')" class="lift text-left bg-white rounded-2xl border border-slate-200 p-6 shadow-sm group">
+        <div class="w-14 h-14 rounded-xl bg-perkeso-light text-perkeso flex items-center justify-center text-2xl mb-5"><i class="fa-solid fa-user-tie"></i></div>
+        <h3 class="text-lg font-bold text-slate-800">Pencari Kerja</h3>
+        <p class="text-sm font-semibold text-perkeso mb-2">Jobseeker</p>
+        <p class="text-sm text-slate-500 leading-relaxed">Padanan kerja AI ikut kemahiran, pengalaman &amp; lokasi anda.</p>
+        <span class="inline-flex items-center gap-2 mt-4 text-perkeso font-semibold text-sm group-hover:gap-3 transition-all">Mula <i class="fa-solid fa-arrow-right"></i></span>
+      </button>
+      <button onclick="showScreen('claimant')" class="lift text-left bg-white rounded-2xl border border-slate-200 p-6 shadow-sm group">
+        <div class="w-14 h-14 rounded-xl bg-gold-light text-gold-dark flex items-center justify-center text-2xl mb-5"><i class="fa-solid fa-life-ring"></i></div>
+        <h3 class="text-lg font-bold text-slate-800">Hilang Pekerjaan</h3>
+        <p class="text-sm font-semibold text-gold-dark mb-2">Loss of Employment</p>
+        <p class="text-sm text-slate-500 leading-relaxed">Manfaat SIP, elaun mencari kerja &amp; latihan semula pantas.</p>
+        <span class="inline-flex items-center gap-2 mt-4 text-gold-dark font-semibold text-sm group-hover:gap-3 transition-all">Ketahui <i class="fa-solid fa-arrow-right"></i></span>
+      </button>
+      <button onclick="showScreen('student')" class="lift text-left bg-white rounded-2xl border border-slate-200 p-6 shadow-sm group">
+        <div class="w-14 h-14 rounded-xl bg-green-50 text-green-600 flex items-center justify-center text-2xl mb-5"><i class="fa-solid fa-graduation-cap"></i></div>
+        <h3 class="text-lg font-bold text-slate-800">Pelajar</h3>
+        <p class="text-sm font-semibold text-green-600 mb-2">Student</p>
+        <p class="text-sm text-slate-500 leading-relaxed">Terokai laluan kerjaya &amp; pelan peningkatan kemahiran.</p>
+        <span class="inline-flex items-center gap-2 mt-4 text-green-600 font-semibold text-sm group-hover:gap-3 transition-all">Terokai <i class="fa-solid fa-arrow-right"></i></span>
+      </button>
+      <button onclick="requireAuth(function(){showScreen('employer')})" class="lift text-left bg-white rounded-2xl border border-slate-200 p-6 shadow-sm group">
+        <div class="w-14 h-14 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center text-2xl mb-5"><i class="fa-solid fa-building"></i></div>
+        <h3 class="text-lg font-bold text-slate-800">Majikan</h3>
+        <p class="text-sm font-semibold text-slate-600 mb-2">Employer</p>
+        <p class="text-sm text-slate-500 leading-relaxed">Iklan jawatan &amp; capai 3.5 juta pencari kerja berkelayakan.</p>
+        <span class="inline-flex items-center gap-2 mt-4 text-slate-700 font-semibold text-sm group-hover:gap-3 transition-all">Iklan <i class="fa-solid fa-arrow-right"></i></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Career fairs + Top companies -->
+  <div class="max-w-7xl mx-auto px-6 pb-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
+    <!-- Career fair -->
+    <div class="lg:col-span-1 bg-gradient-to-br from-perkeso to-perkeso-darker text-white rounded-2xl p-6 shadow-md relative overflow-hidden">
+      <div class="absolute -bottom-10 -right-8 w-40 h-40 rounded-full bg-gold/10"></div>
+      <span class="text-[11px] font-bold uppercase tracking-wide bg-gold text-perkeso-darker rounded-full px-3 py-1">Akan Datang</span>
+      <h3 class="mt-4 text-xl font-bold">Karnival Kerjaya MYFutureJobs 2026</h3>
+      <p class="text-sm text-blue-100 mt-1"><i class="fa-solid fa-location-dot mr-1"></i> MITEC, Kuala Lumpur</p>
+      <div id="fairCountdown" class="mt-4 grid grid-cols-4 gap-2 text-center">
+        <div class="bg-white/10 rounded-lg py-2"><div class="text-xl font-extrabold" data-cd="d">14</div><div class="text-[10px] text-blue-200">Hari</div></div>
+        <div class="bg-white/10 rounded-lg py-2"><div class="text-xl font-extrabold" data-cd="h">06</div><div class="text-[10px] text-blue-200">Jam</div></div>
+        <div class="bg-white/10 rounded-lg py-2"><div class="text-xl font-extrabold" data-cd="m">32</div><div class="text-[10px] text-blue-200">Min</div></div>
+        <div class="bg-white/10 rounded-lg py-2"><div class="text-xl font-extrabold" data-cd="s">10</div><div class="text-[10px] text-blue-200">Saat</div></div>
+      </div>
+      <button onclick="openEventDetail('mitec')" class="mt-5 w-full bg-gold hover:bg-gold-dark text-perkeso-darker font-bold rounded-lg py-2.5 transition">Daftar Sekarang (dalam portal)</button>
+      <button onclick="showScreen('events')" class="mt-2 w-full text-blue-100 hover:text-white text-sm font-semibold">Lihat semua acara &amp; karnival kerjaya →</button>
+    </div>
+    <!-- Top companies -->
+    <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-bold text-slate-800 flex items-center gap-2"><i class="fa-solid fa-star text-gold"></i> Majikan Pilihan · Top Companies</h3>
+        <span class="text-xs text-slate-400">Penilaian &amp; wawasan budaya AI</span>
+      </div>
+      <div id="topCompanies" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+    </div>
+  </div>
+
+  <!-- Special Groups · Peluang Untuk Semua -->
+  <div id="specialGroups" class="max-w-7xl mx-auto px-6 py-14">
+    <div class="text-center mb-10">
+      <h2 class="text-2xl sm:text-3xl font-bold text-slate-800">Peluang Untuk Semua</h2>
+      <p class="text-slate-500 mt-1">Tailored employment support for every Malaysian</p>
+    </div>
+    <div class="sg-grid">
+      <div class="sg-reveal" data-idx="0">
+        <article class="sg-card" style="--ac:#003087">
+          <div class="sg-ic"><i class="fa-solid fa-search"></i></div>
+          <h3 class="font-bold text-slate-800" style="font-size:18px">Pencari Kerja</h3>
+          <p class="text-slate-500 mt-1" style="font-size:13px">Sedang aktif mencari peluang pekerjaan</p>
+          <div class="mt-3 mb-4"><span class="sg-badge">1,240 Kerja Tersedia</span></div>
+          <button onclick="exploreGroup('job-hunters','Pencari Kerja')" class="sg-btn mt-auto">Terokai &rarr;</button>
+        </article>
+      </div>
+      <div class="sg-reveal" data-idx="1">
+        <article class="sg-card" style="--ac:#9333ea">
+          <div class="sg-ic"><i class="fa-solid fa-venus"></i></div>
+          <h3 class="font-bold text-slate-800" style="font-size:18px">Wanita</h3>
+          <p class="text-slate-500 mt-1" style="font-size:13px">Pemimpin masa hadapan yang tiada had</p>
+          <div class="mt-3 mb-4"><span class="sg-badge">980 Kerja Tersedia</span></div>
+          <button onclick="exploreGroup('women','Wanita')" class="sg-btn mt-auto">Terokai &rarr;</button>
+        </article>
+      </div>
+      <div class="sg-reveal" data-idx="2">
+        <article class="sg-card" style="--ac:#0891b2">
+          <div class="sg-ic"><i class="fa-solid fa-wheelchair"></i></div>
+          <h3 class="font-bold text-slate-800" style="font-size:18px">OKU</h3>
+          <p class="text-slate-500 mt-1" style="font-size:13px">Kudrat tanpa sempadan, peluang tanpa batas</p>
+          <div class="mt-3 mb-4"><span class="sg-badge">540 Kerja Tersedia</span></div>
+          <button onclick="exploreGroup('oku','OKU')" class="sg-btn mt-auto">Terokai &rarr;</button>
+        </article>
+      </div>
+      <div class="sg-reveal" data-idx="3">
+        <article class="sg-card" style="--ac:#15803d">
+          <div class="sg-ic"><i class="fa-solid fa-leaf"></i></div>
+          <h3 class="font-bold text-slate-800" style="font-size:18px">Orang Asli</h3>
+          <p class="text-slate-500 mt-1" style="font-size:13px">Kepelbagaian dihargai, peluang dikongsi</p>
+          <div class="mt-3 mb-4"><span class="sg-badge">210 Kerja Tersedia</span></div>
+          <button onclick="exploreGroup('orang-asli','Orang Asli')" class="sg-btn mt-auto">Terokai &rarr;</button>
+        </article>
+      </div>
+      <div class="sg-reveal" data-idx="4">
+        <article class="sg-card" style="--ac:#ea580c">
+          <div class="sg-ic"><i class="fa-solid fa-redo"></i></div>
+          <h3 class="font-bold text-slate-800" style="font-size:18px">Peluang Kedua</h3>
+          <p class="text-slate-500 mt-1" style="font-size:13px">Permulaan baru untuk masa depan lebih cerah</p>
+          <div class="mt-3 mb-4"><span class="sg-badge">360 Kerja Tersedia</span></div>
+          <button onclick="exploreGroup('second-chance','Peluang Kedua')" class="sg-btn mt-auto">Terokai &rarr;</button>
+        </article>
+      </div>
+    </div>
+  </div>
+
+  <!-- Trending careers & salary insights (B1) -->
+  <div class="max-w-7xl mx-auto px-6 pt-4 pb-2">
+    <div class="flex items-center justify-between mb-4">
+      <h2 class="text-2xl font-bold text-slate-800 flex items-center gap-2"><i class="fa-solid fa-arrow-trend-up text-gold-dark"></i> Kerjaya Meningkat &amp; Wawasan Gaji</h2>
+      <span class="text-xs text-slate-400">Data pasaran buruh (ClickHouse)</span>
+    </div>
+    <div id="trendingCareers" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
+  </div>
+
+  <!-- Success stories (B1) -->
+  <div class="max-w-7xl mx-auto px-6 py-10">
+    <div class="text-center mb-6">
+      <h2 class="text-2xl sm:text-3xl font-bold text-slate-800">Kisah Kejayaan</h2>
+      <p class="text-slate-500 mt-1">Success stories from real Malaysians</p>
+    </div>
+    <div id="successStories" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
+  </div>
+
+  <!-- Explore more · Events / Community / Reviews / Help (B1) -->
+  <div class="max-w-7xl mx-auto px-6 pb-6">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <button onclick="showScreen('events')" class="lift text-left bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+        <div class="w-12 h-12 rounded-xl bg-perkeso-light text-perkeso flex items-center justify-center text-xl mb-3"><i class="fa-solid fa-calendar-days"></i></div>
+        <h3 class="font-bold text-slate-800">Acara &amp; Karnival</h3>
+        <p class="text-sm text-slate-500 mt-0.5">Cari & daftar acara kerjaya — dalam portal, tanpa pautan luar.</p>
+      </button>
+      <button onclick="showScreen('community')" class="lift text-left bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+        <div class="w-12 h-12 rounded-xl bg-gold-light text-gold-dark flex items-center justify-center text-xl mb-3"><i class="fa-solid fa-comments"></i></div>
+        <h3 class="font-bold text-slate-800">Hub Komuniti</h3>
+        <p class="text-sm text-slate-500 mt-0.5">Forum industri, tip mencari kerja & sokongan rakan sebaya.</p>
+      </button>
+      <button onclick="openEmployerProfile('Maybank Berhad')" class="lift text-left bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+        <div class="w-12 h-12 rounded-xl bg-green-50 text-green-600 flex items-center justify-center text-xl mb-3"><i class="fa-solid fa-star-half-stroke"></i></div>
+        <h3 class="font-bold text-slate-800">Profil &amp; Ulasan Majikan</h3>
+        <p class="text-sm text-slate-500 mt-0.5">Penilaian pekerja & ringkasan sentimen AI sebelum anda mohon.</p>
+      </button>
+      <button onclick="showScreen('help')" class="lift text-left bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+        <div class="w-12 h-12 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center text-xl mb-3"><i class="fa-solid fa-location-dot"></i></div>
+        <h3 class="font-bold text-slate-800">Bantuan Bersemuka</h3>
+        <p class="text-sm text-slate-500 mt-0.5">Cari pusat satelit MYFutureJobs / MYCEC berhampiran anda.</p>
+      </button>
+    </div>
+  </div>
+
+  <!-- Sovereign AI teaser (links to architecture) -->
+  <div class="max-w-7xl mx-auto px-6 py-12">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-7 flex flex-col md:flex-row items-center gap-6">
+      <div class="flex-1">
+        <span class="text-xs font-bold uppercase tracking-wide text-perkeso bg-perkeso-light rounded-full px-3 py-1"><i class="fa-solid fa-microchip mr-1"></i> Dikuasakan AI Berdaulat</span>
+        <h3 class="mt-3 text-xl font-bold text-slate-800">Padanan AI yang telus, boleh diaudit &amp; 100% sumber terbuka</h3>
+        <p class="mt-2 text-sm text-slate-500 leading-relaxed max-w-2xl">Setiap skor padanan dikira oleh enjin berasaskan peraturan — sama input, sama skor, setiap kali boleh dijelaskan baris demi baris. Model bahasa hanya menulis penjelasan; ia tidak pernah mencipta nombor. Data IC rakyat tidak pernah meninggalkan pelayan PERKESO.</p>
+      </div>
+      <button onclick="showScreen('architecture')" class="shrink-0 bg-perkeso hover:bg-perkeso-dark text-white font-bold rounded-xl px-6 py-3 transition flex items-center gap-2">
+        <i class="fa-solid fa-layer-group"></i> Lihat Senibina
+      </button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-perkeso-darker text-blue-100 mt-6">
+    <div class="max-w-7xl mx-auto px-6 py-10 grid grid-cols-2 md:grid-cols-4 gap-8 text-sm">
+      <div>
+        <div class="flex items-center gap-2 text-white font-bold mb-3"><span class="w-8 h-8 rounded-lg bg-white text-perkeso flex items-center justify-center text-sm font-extrabold">PK</span> PERKESO</div>
+        <p class="text-blue-200/80 leading-relaxed text-[13px]">Portal Pekerjaan Kebangsaan Malaysia. Perkhidmatan percuma untuk semua rakyat.</p>
+      </div>
+      <div>
+        <p class="text-white font-semibold mb-3">Pencari Kerja</p>
+        <ul class="space-y-1.5 text-[13px] text-blue-200/80">
+          <li><button onclick="showScreen('seeker')" class="hover:text-white">Cari Kerja</button></li>
+          <li><button onclick="showScreen('seeker');openResumeBuilder()" class="hover:text-white">Bina Resume AI</button></li>
+          <li><button onclick="showScreen('seeker');showSubTab('seeker','pathway')" class="hover:text-white">Laluan Kerjaya</button></li>
+          <li><button onclick="openChat()" class="hover:text-white">BotCounsellor</button></li>
+        </ul>
+      </div>
+      <div>
+        <p class="text-white font-semibold mb-3">Majikan</p>
+        <ul class="space-y-1.5 text-[13px] text-blue-200/80">
+          <li><button onclick="requireAuth(function(){showScreen('employer')})" class="hover:text-white">Iklan Jawatan</button></li>
+          <li><button onclick="requireAuth(function(){showScreen('employer');showSubTab('employer','candidates')})" class="hover:text-white">Cari Calon</button></li>
+          <li><button onclick="requireAuth(function(){showScreen('employer');showSubTab('employer','dashboard')})" class="hover:text-white">Analitik Pengambilan</button></li>
+        </ul>
+      </div>
+      <div>
+        <p class="text-white font-semibold mb-3">Maklumat</p>
+        <ul class="space-y-1.5 text-[13px] text-blue-200/80">
+          <li><button onclick="showScreen('events')" class="hover:text-white">Acara &amp; Karnival Kerjaya</button></li>
+          <li><button onclick="showScreen('community')" class="hover:text-white">Hub Komuniti</button></li>
+          <li><button onclick="showScreen('help')" class="hover:text-white">Pusat Satelit / MYCEC</button></li>
+          <li><button onclick="showScreen('architecture')" class="hover:text-white">Senibina AI</button></li>
+          <li><span class="opacity-70">1300 22 8000</span></li>
+          <li><span class="opacity-70">myfuturejobs@perkeso.gov.my</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-white/10 py-4 text-center text-[12px] text-blue-200/60">
+      © 2026 Pertubuhan Keselamatan Sosial (PERKESO) · Prototaip Demo · Data adalah contoh sahaja
+    </div>
+  </footer>
+</section>

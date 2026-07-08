@@ -1,0 +1,47 @@
+<section id="chat" class="screen active min-h-[calc(100vh-4rem)] bg-slate-100">
+  <div class="max-w-3xl mx-auto h-[calc(100vh-4rem)] flex flex-col">
+    <!-- Chat header -->
+    <div class="bg-white border-x border-b border-slate-200 px-5 py-3.5 flex items-center gap-3 shadow-sm">
+      <div class="relative">
+        <div class="w-11 h-11 rounded-full bg-gradient-to-br from-perkeso to-perkeso-dark text-white flex items-center justify-center text-lg shadow"><i class="fa-solid fa-robot"></i></div>
+        <span class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 bg-green-500 border-2 border-white rounded-full"></span>
+      </div>
+      <div class="flex-1">
+        <h3 class="font-bold text-slate-800 leading-tight">BotCounsellor</h3>
+        <p class="text-xs text-green-600 font-medium"><i class="fa-solid fa-circle text-[6px] align-middle"></i> Dalam talian · Penasihat Kerjaya AI · BM·EN·中文·தமிழ்</p>
+      </div>
+      <button onclick="showScreen('home')" class="text-slate-400 hover:text-slate-700 transition w-9 h-9 rounded-lg hover:bg-slate-100"><i class="fa-solid fa-xmark text-lg"></i></button>
+    </div>
+
+    <!-- Chat body -->
+    <div id="chatBody" class="chat-scroll flex-1 overflow-y-auto px-4 sm:px-6 py-6 space-y-5 bg-slate-100">
+      <div class="text-center"><span class="text-[11px] text-slate-400 bg-white rounded-full px-3 py-1 border border-slate-200">Hari ini · Today</span></div>
+      <!-- Seeded bot greeting -->
+      <div class="flex gap-2.5">
+        <div class="w-8 h-8 rounded-full bg-perkeso text-white flex items-center justify-center text-sm shrink-0 mt-1"><i class="fa-solid fa-robot"></i></div>
+        <div class="max-w-[88%] bg-white rounded-2xl rounded-bl-md border border-slate-200 shadow-sm px-4 py-3 text-sm text-slate-700">
+          Selamat datang ke <span class="font-semibold text-perkeso">BotCounsellor</span> 👋 Saya boleh bantu anda cari kerja, rancang kerjaya, semak gaji pasaran, atau jelaskan manfaat SIP. Apa yang anda nak tahu hari ini?
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick replies -->
+    <div class="bg-slate-100 px-4 sm:px-6 pb-2 flex flex-wrap gap-2">
+      <button onclick="quickAsk('Macam mana nak jadi Pengurus Akaun?')" class="text-xs font-medium bg-white border border-slate-200 hover:border-perkeso text-slate-600 rounded-full px-3 py-1.5 transition">Laluan Pengurus Akaun</button>
+      <button onclick="quickAsk('Berapa gaji Data Analyst di KL?')" class="text-xs font-medium bg-white border border-slate-200 hover:border-perkeso text-slate-600 rounded-full px-3 py-1.5 transition">Gaji Data Analyst?</button>
+      <button onclick="quickAsk('Apa itu manfaat SIP?')" class="text-xs font-medium bg-white border border-slate-200 hover:border-perkeso text-slate-600 rounded-full px-3 py-1.5 transition">Manfaat SIP</button>
+      <button onclick="quickAsk('Ada tips temuduga?')" class="text-xs font-medium bg-white border border-slate-200 hover:border-perkeso text-slate-600 rounded-full px-3 py-1.5 transition">Tips temuduga</button>
+    </div>
+
+    <!-- Input bar -->
+    <div class="bg-white border-x border-t border-slate-200 px-4 py-3">
+      <div class="flex items-center gap-2 bg-slate-100 rounded-full pl-4 pr-2 py-1.5">
+        <input id="chatInput" type="text" placeholder="Taip soalan anda… · Type your question…" class="flex-1 bg-transparent outline-none text-sm text-slate-700 placeholder:text-slate-400" onkeydown="if(event.key==='Enter')sendChat()">
+        <button id="chatMicBtn" type="button" onclick="chatVoiceInput(this)" title="Input suara · Malaysian Whisper" class="w-9 h-9 rounded-full text-slate-500 hover:bg-slate-200 transition flex items-center justify-center"><i class="fa-solid fa-microphone"></i></button>
+        <button onclick="sendChat()" class="w-9 h-9 rounded-full bg-perkeso hover:bg-perkeso-dark text-white transition flex items-center justify-center shadow"><i class="fa-solid fa-paper-plane text-sm"></i></button>
+      </div>
+      <p class="text-center text-[11px] text-slate-400 mt-2"><i class="fa-solid fa-circle-info mr-1"></i>BotCounsellor adalah alat panduan sahaja · Jawapan AI berdasarkan data pasaran terkini.</p>
+    </div>
+  </div>
+</section>
+

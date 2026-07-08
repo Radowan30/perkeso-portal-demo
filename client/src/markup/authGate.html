@@ -1,0 +1,111 @@
+<div id="authGate" class="fixed inset-0 z-[55] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm" onclick="if(event.target===this)dismissAuth()">
+  <div class="auth-card relative w-full max-w-4xl grid grid-cols-1 lg:grid-cols-2 bg-white rounded-2xl shadow-2xl overflow-hidden max-h-[94vh]">
+    <button type="button" onclick="dismissAuth()" class="absolute top-3 right-3 z-10 w-9 h-9 rounded-lg bg-white/80 hover:bg-white text-slate-500 hover:text-slate-800 flex items-center justify-center transition" title="Tutup"><i class="fa-solid fa-xmark text-lg"></i></button>
+    <!-- Brand panel -->
+    <div class="relative hidden lg:flex flex-col justify-between bg-gradient-to-br from-perkeso via-perkeso-dark to-perkeso-darker text-white p-10 overflow-hidden">
+      <div class="absolute -top-20 -right-20 w-72 h-72 rounded-full bg-white/5"></div>
+      <div class="absolute -bottom-24 -left-16 w-80 h-80 rounded-full bg-gold/10"></div>
+      <div class="relative">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-lg bg-white flex items-center justify-center shadow"><span class="text-perkeso font-extrabold text-lg">PK</span></div>
+          <div class="leading-tight"><div class="font-bold">Portal Pekerjaan PERKESO</div><div class="text-[11px] text-blue-200">SOCSO Employment Portal</div></div>
+        </div>
+        <h2 class="mt-12 text-3xl font-extrabold leading-tight">Padankan.<br>Tingkatkan.<br><span class="text-gold">Bekerja.</span></h2>
+        <p class="mt-4 text-sm text-blue-100/90 max-w-xs leading-relaxed">Platform pekerjaan kebangsaan dikuasakan AI yang telus &amp; boleh diaudit. Log masuk untuk capai padanan kerja, laluan kerjaya &amp; lebih lagi.</p>
+      </div>
+      <div class="relative space-y-2.5 text-sm">
+        <p class="flex items-center gap-2.5"><i class="fa-solid fa-shield-halved text-gold"></i> Data kekal di Malaysia</p>
+        <p class="flex items-center gap-2.5"><i class="fa-solid fa-scale-balanced text-gold"></i> Skor telus &amp; boleh diaudit</p>
+        <p class="flex items-center gap-2.5"><i class="fa-solid fa-universal-access text-gold"></i> Mesra OKU · Pelbagai bahasa</p>
+      </div>
+    </div>
+
+    <!-- Form panel -->
+    <div class="p-7 sm:p-10 flex flex-col justify-center overflow-y-auto">
+      <div class="lg:hidden flex items-center gap-3 mb-6">
+        <div class="w-10 h-10 rounded-lg bg-perkeso flex items-center justify-center"><span class="text-white font-extrabold">PK</span></div>
+        <div class="leading-tight"><div class="font-bold text-slate-800 text-sm">Portal Pekerjaan PERKESO</div><div class="text-[11px] text-slate-500">SOCSO Employment Portal</div></div>
+      </div>
+
+      <!-- Contextual message (e.g. Special Groups gate) -->
+      <div id="authMsg" class="hidden mb-4 bg-perkeso-light border border-perkeso/20 text-perkeso text-sm rounded-xl px-4 py-3 flex items-start gap-2"><i class="fa-solid fa-circle-info mt-0.5"></i><span id="authMsgText"></span></div>
+
+      <!-- A8 · MyDigital ID single sign-on (lead path for citizens) -->
+      <button type="button" onclick="loginMyDigitalId()" class="w-full bg-perkeso hover:bg-perkeso-dark text-white font-bold rounded-xl py-3 transition flex items-center justify-center gap-2.5 shadow-sm">
+        <i class="fa-solid fa-id-card text-gold"></i> Teruskan dengan MyDigital ID
+      </button>
+      <p class="mt-2 flex items-center justify-center gap-1.5 text-[11px] text-slate-500"><i class="fa-solid fa-shield-halved text-perkeso"></i> Satu log masuk kebangsaan selamat · Data anda kekal di pelayan PERKESO di Malaysia</p>
+      <div class="my-4 flex items-center gap-3 text-[11px] text-slate-400"><span class="flex-1 h-px bg-slate-200"></span> atau guna e-mel <span class="flex-1 h-px bg-slate-200"></span></div>
+
+      <!-- Tabs -->
+      <div class="flex border-b border-slate-200 mb-6">
+        <button id="tabLogin" onclick="authTab('login')" class="auth-tab auth-tab-active flex-1 pb-3 font-semibold text-sm">Log Masuk</button>
+        <button id="tabRegister" onclick="authTab('register')" class="auth-tab flex-1 pb-3 font-semibold text-sm">Daftar Akaun</button>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <form id="formLogin" onsubmit="event.preventDefault();doLogin();" class="space-y-4">
+        <div>
+          <label class="text-xs font-semibold text-slate-500 uppercase tracking-wide">E-mel</label>
+          <input id="authEmail" type="email" autocomplete="username" class="auth-field mt-1 w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm outline-none" placeholder="nama@contoh.com">
+          <p id="e_authEmail" class="auth-err hidden text-red-500 text-xs mt-1"></p>
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Kata Laluan</label>
+          <input id="authPassword" type="password" autocomplete="current-password" class="auth-field mt-1 w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm outline-none" placeholder="••••••••">
+          <p id="e_authPassword" class="auth-err hidden text-red-500 text-xs mt-1"></p>
+        </div>
+        <div class="flex items-center justify-between text-sm">
+          <label class="flex items-center gap-2 text-slate-600 cursor-pointer select-none"><input id="authRemember" type="checkbox" class="accent-perkeso" checked> Ingat saya</label>
+          <button type="button" onclick="toast('Pemulihan kata laluan · Demo sahaja')" class="text-perkeso font-semibold hover:underline">Lupa kata laluan?</button>
+        </div>
+        <button type="submit" class="w-full bg-perkeso hover:bg-perkeso-dark text-white font-bold rounded-xl py-3 transition flex items-center justify-center gap-2"><i class="fa-solid fa-right-to-bracket"></i> Log Masuk</button>
+      </form>
+
+      <!-- REGISTER FORM -->
+      <form id="formRegister" onsubmit="event.preventDefault();doRegister();" class="space-y-4 hidden">
+        <div>
+          <label class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Nama Penuh</label>
+          <input id="regName" type="text" class="auth-field mt-1 w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm outline-none" placeholder="Ahmad bin Hassan">
+          <p id="e_regName" class="auth-err hidden text-red-500 text-xs mt-1"></p>
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-slate-500 uppercase tracking-wide">E-mel</label>
+          <input id="regEmail" type="email" class="auth-field mt-1 w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm outline-none" placeholder="nama@contoh.com">
+          <p id="e_regEmail" class="auth-err hidden text-red-500 text-xs mt-1"></p>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Kata Laluan</label>
+            <input id="regPassword" type="password" class="auth-field mt-1 w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm outline-none" placeholder="Min. 6 aksara">
+            <p id="e_regPassword" class="auth-err hidden text-red-500 text-xs mt-1"></p>
+          </div>
+          <div>
+            <label class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Sahkan</label>
+            <input id="regConfirm" type="password" class="auth-field mt-1 w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm outline-none" placeholder="Ulang kata laluan">
+            <p id="e_regConfirm" class="auth-err hidden text-red-500 text-xs mt-1"></p>
+          </div>
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Saya seorang</label>
+          <div class="grid grid-cols-2 gap-3 mt-1">
+            <label class="border border-slate-200 rounded-xl px-3 py-2.5 text-sm cursor-pointer flex items-center gap-2 has-[:checked]:border-perkeso has-[:checked]:bg-perkeso-light"><input type="radio" name="regRole" value="jobseeker" class="accent-perkeso" checked> <i class="fa-solid fa-user-tie text-perkeso"></i> Pencari Kerja</label>
+            <label class="border border-slate-200 rounded-xl px-3 py-2.5 text-sm cursor-pointer flex items-center gap-2 has-[:checked]:border-perkeso has-[:checked]:bg-perkeso-light"><input type="radio" name="regRole" value="employer" class="accent-perkeso"> <i class="fa-solid fa-building text-perkeso"></i> Majikan</label>
+          </div>
+        </div>
+        <button type="submit" class="w-full bg-perkeso hover:bg-perkeso-dark text-white font-bold rounded-xl py-3 transition flex items-center justify-center gap-2"><i class="fa-solid fa-user-plus"></i> Daftar Akaun</button>
+      </form>
+
+      <!-- Demo accounts -->
+      <div class="mt-6 pt-5 border-t border-slate-100">
+        <p class="text-[11px] font-bold uppercase tracking-wide text-slate-400 mb-2 text-center">Akaun Demo — klik untuk isi</p>
+        <div class="grid grid-cols-3 gap-2">
+          <button type="button" onclick="fillDemo('jobseeker')" class="text-xs font-semibold border border-slate-200 hover:border-perkeso hover:bg-perkeso-light rounded-lg py-2 transition"><i class="fa-solid fa-user-tie text-perkeso block mb-0.5"></i>Pencari</button>
+          <button type="button" onclick="fillDemo('employer')" class="text-xs font-semibold border border-slate-200 hover:border-perkeso hover:bg-perkeso-light rounded-lg py-2 transition"><i class="fa-solid fa-building text-perkeso block mb-0.5"></i>Majikan</button>
+          <button type="button" onclick="fillDemo('admin')" class="text-xs font-semibold border border-slate-200 hover:border-perkeso hover:bg-perkeso-light rounded-lg py-2 transition"><i class="fa-solid fa-gauge-high text-perkeso block mb-0.5"></i>Admin</button>
+        </div>
+        <p class="text-[11px] text-slate-400 text-center mt-2">Kata laluan demo: <span class="font-mono text-slate-600">demo1234</span></p>
+      </div>
+    </div>
+  </div>
+</div>

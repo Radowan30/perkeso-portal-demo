@@ -1,0 +1,28 @@
+<section id="claimant" class="screen active min-h-[calc(100vh-4rem)] bg-slate-50">
+  <!-- Jobseeker role · mode switcher (EIS-claimant mode, B1c) -->
+  <div class="bg-perkeso-light border-b border-perkeso/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex items-center gap-2 overflow-x-auto">
+      <span class="text-[11px] font-bold uppercase tracking-wide text-perkeso mr-1 shrink-0"><i class="fa-solid fa-user-tie mr-1"></i>Mod Pencari Kerja</span>
+      <button onclick="showScreen('seeker')" class="shrink-0 text-xs font-semibold rounded-full px-3 py-1 bg-white text-perkeso border border-perkeso/30">Aktif</button>
+      <button onclick="showScreen('claimant')" class="shrink-0 text-xs font-semibold rounded-full px-3 py-1 bg-perkeso text-white">Pemulihan SIP (Lindung Kerjaya)</button>
+      <button onclick="showScreen('student')" class="shrink-0 text-xs font-semibold rounded-full px-3 py-1 bg-white text-perkeso border border-perkeso/30">Pelajar</button>
+    </div>
+  </div>
+  <div class="bg-white border-b border-slate-200 sticky top-16 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex items-center gap-2 overflow-x-auto py-3">
+      <span class="text-sm font-bold text-slate-700 mr-2 shrink-0"><i class="fa-solid fa-life-ring text-gold-dark mr-1.5"></i>Pemulihan SIP · Lindung Kerjaya</span>
+      <button data-sub="recovery" onclick="showSubTab('claimant','recovery')" class="subtab subtab-active text-sm font-semibold rounded-full px-4 py-1.5 border border-slate-200 shrink-0">Laman Pemulihan</button>
+      <button data-sub="assessment" onclick="showSubTab('claimant','assessment')" class="subtab text-sm font-semibold rounded-full px-4 py-1.5 border border-slate-200 shrink-0 text-slate-600">Penilaian Kebolehgajian</button>
+      <button data-sub="fastmatch" onclick="showSubTab('claimant','fastmatch')" class="subtab text-sm font-semibold rounded-full px-4 py-1.5 border border-slate-200 shrink-0 text-slate-600">Padanan Pantas</button>
+      <button data-sub="officer" onclick="showSubTab('claimant','officer')" class="subtab text-sm font-semibold rounded-full px-4 py-1.5 border border-slate-200 shrink-0 text-slate-600">Pegawai Saya</button>
+      <button data-sub="activity" onclick="showSubTab('claimant','activity')" class="subtab text-sm font-semibold rounded-full px-4 py-1.5 border border-slate-200 shrink-0 text-slate-600">Aktiviti &amp; Komitmen</button>
+    </div>
+  </div>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6">
+    <div id="claimant-recovery" class="subpanel active"></div>
+    <div id="claimant-assessment" class="subpanel"></div>
+    <div id="claimant-fastmatch" class="subpanel"></div>
+    <div id="claimant-officer" class="subpanel"></div>
+    <div id="claimant-activity" class="subpanel"></div>
+  </div>
+</section>
